@@ -1,0 +1,11 @@
+import type { Metadata } from "next";
+import Budget from "@/components/Budget";
+import data from "@/public/data/treasury.json";
+import evidence from "@/public/data/evidence.json";
+import type { Period } from "@/lib/types";
+
+export const metadata: Metadata = { title: "Federal budget" };
+export default function Page() {
+  const periods = (data.periods as Period[]).map(({ revenue, ...p }) => ({ ...p, revenue: revenue.amount }));
+  return <Budget periods={periods} evidence={evidence.index as Record<string, string>} evidenceUpdated={evidence.updated} />;
+}

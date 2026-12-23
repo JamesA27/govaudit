@@ -1,0 +1,28 @@
+name: Update data
+on:
+  schedule:
+    - cron: "17 10 * * *" # daily; runs only from the default branch
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: update-data
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: python3 ingest/treasury.py
+      - run: python3 ingest/wealth.py
+      - run: python3 ingest/evidence.py
+      - run: python3 ingest/check.py # a failed check stops the commit, so the site keeps the last good data
+      - name: Commit if changed
+        run: |
+          git add public/data
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update data"
+          git push

@@ -1,0 +1,48 @@
+{
+  "_note": "Transcribed by hand from the published tables named in each source. Amounts: billions of dollars; families and people: millions; rates: percent.",
+  "ota": {
+    "source": {"title": "Treasury Office of Tax Analysis, Distribution Table 2025-001 (2025 law, 2025 income levels)", "url": "https://home.treasury.gov/system/files/131/Distribution-of-Tax-Burden-Current-Law-2025.pdf"},
+    "total": {"rate": 20.3, "incomeTaxRate": 10.3, "income": 22615.8, "tax": 4592.4},
+    "groups": [
+      {"id": "d1", "short": "0–10", "label": "Lowest-income 10%", "floor": 0, "families": 17.9, "people": 22.8, "income": 108.2, "tax": 0.0, "rate": 0.0, "parts": [-7.5, 5.5, 0.6, 1.4, 0.0], "incomeShare": 0.5, "taxShare": 0.0},
+      {"id": "d2", "short": "10–20", "label": "10th to 20th percentile", "floor": 16758, "families": 18.9, "people": 36.7, "income": 446.2, "tax": -20.6, "rate": -4.6, "parts": [-14.3, 8.4, 0.5, 0.8, 0.0], "incomeShare": 2.0, "taxShare": -0.4},
+      {"id": "d3", "short": "20–30", "label": "20th to 30th percentile", "floor": 31462, "families": 18.9, "people": 35.9, "income": 667.1, "tax": 19.2, "rate": 2.9, "parts": [-7.8, 9.3, 0.6, 0.8, 0.0], "incomeShare": 2.9, "taxShare": 0.4},
+      {"id": "d4", "short": "30–40", "label": "30th to 40th percentile", "floor": 44613, "families": 18.9, "people": 33.2, "income": 879.5, "tax": 69.0, "rate": 7.8, "parts": [-2.1, 8.6, 0.7, 0.7, 0.0], "incomeShare": 3.9, "taxShare": 1.5},
+      {"id": "d5", "short": "40–50", "label": "40th to 50th percentile", "floor": 59312, "families": 18.9, "people": 32.3, "income": 1138.7, "tax": 118.9, "rate": 10.4, "parts": [1.0, 8.0, 0.8, 0.7, 0.0], "incomeShare": 5.0, "taxShare": 2.6},
+      {"id": "d6", "short": "50–60", "label": "50th to 60th percentile", "floor": 76567, "families": 18.9, "people": 33.1, "income": 1474.1, "tax": 180.9, "rate": 12.3, "parts": [2.9, 7.8, 0.9, 0.7, 0.0], "incomeShare": 6.5, "taxShare": 3.9},
+      {"id": "d7", "short": "60–70", "label": "60th to 70th percentile", "floor": 96782, "families": 18.9, "people": 34.6, "income": 1896.4, "tax": 279.5, "rate": 14.7, "parts": [4.8, 8.2, 1.1, 0.7, 0.0], "incomeShare": 8.4, "taxShare": 6.1},
+      {"id": "d8", "short": "70–80", "label": "70th to 80th percentile", "floor": 121919, "families": 18.9, "people": 36.3, "income": 2474.5, "tax": 426.8, "rate": 17.2, "parts": [6.7, 8.6, 1.2, 0.7, 0.0], "incomeShare": 10.9, "taxShare": 9.3},
+      {"id": "d9", "short": "80–90", "label": "80th to 90th percentile", "floor": 157722, "families": 18.9, "people": 38.0, "income": 3438.4, "tax": 693.3, "rate": 20.2, "parts": [9.2, 8.9, 1.4, 0.7, 0.0], "incomeShare": 15.2, "taxShare": 15.1},
+      {"id": "p90", "short": "90–95", "label": "90th to 95th percentile", "floor": 228060, "families": 9.5, "people": 19.8, "income": 2499.4, "tax": 573.7, "rate": 23.0, "parts": [11.8, 8.8, 1.6, 0.7, 0.0], "incomeShare": 11.1, "taxShare": 12.5},
+      {"id": "p95", "short": "95–99", "label": "95th to 99th percentile", "floor": 320855, "families": 7.6, "people": 16.0, "income": 3376.4, "tax": 832.3, "rate": 24.7, "parts": [15.1, 6.6, 2.3, 0.7, 0.0], "incomeShare": 14.9, "taxShare": 18.1},
+      {"id": "p99", "short": "99–99.9", "label": "99th to 99.9th percentile", "floor": 743247, "families": 1.7, "people": 3.8, "income": 2249.3, "tax": 673.2, "rate": 29.9, "parts": [22.2, 3.4, 3.6, 0.6, 0.1], "incomeShare": 9.9, "taxShare": 14.7},
+      {"id": "p999", "short": "Top 0.1", "label": "Top 0.1%", "floor": 3515685, "families": 0.2, "people": 0.4, "income": 2207.5, "tax": 737.8, "rate": 33.4, "parts": [24.1, 1.2, 6.2, 0.5, 1.4], "incomeShare": 9.8, "taxShare": 16.1}
+    ],
+    "partNames": ["Individual income tax", "Payroll taxes", "Corporate income tax", "Excise taxes and tariffs", "Estate and gift taxes"]
+  },
+  "incomeTaxByWealthGroup": {
+    "_note": "Individual income tax and family income by the income groups the Federal Reserve uses, summed from the same Treasury table.",
+    "pct00to20": -72.0, "pct20to40": -70.5, "pct40to60": 54.8, "pct60to80": 257.1, "pct80to99": 1121.4, "pct99to100": 1029.9
+  },
+  "top400": {
+    "source": {"title": "Balkir, Saez, Yagan and Zucman, How Much Tax Do US Billionaires Pay? (NBER 34170), Table 2, 2018–20", "url": "https://www.nber.org/papers/w34170"},
+    "rate": 23.8, "everyone": 30.2, "avgIncome": 452300000,
+    "partNames": ["Individual income and payroll taxes", "Corporate income tax", "Property and sales taxes", "Estate and gift taxes"],
+    "parts": [11.0, 8.9, 3.4, 0.6],
+    "wealthRate": 21.2, "wealthRateEveryone": 21.5
+  },
+  "whiteHouse": {
+    "source": {"title": "White House CEA and OMB, 400 wealthiest families, 2010–18", "url": "https://bidenwhitehouse.archives.gov/cea/blog/2021/09/23/what-is-the-average-federal-individual-income-tax-rate-on-the-wealthiest-americans"},
+    "rate": 8.2, "low": 6, "high": 12
+  },
+  "richest25": {
+    "source": {"title": "ProPublica, The Secret IRS Files, 25 richest Americans, 2014–18", "url": "https://www.propublica.org/article/the-secret-irs-files-trove-of-never-before-seen-records-reveal-how-the-wealthiest-avoid-income-tax"},
+    "rate": 3.4, "wealthGrowth": 401, "tax": 13.6
+  },
+  "law2026": {
+    "source": {"title": "IRS, tax year 2026 inflation adjustments", "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"},
+    "rates": [10, 12, 22, 24, 32, 35, 37],
+    "single": {"deduction": 16100, "starts": [0, 12400, 50400, 105700, 201775, 256225, 640600]},
+    "joint": {"deduction": 32200, "starts": [0, 24800, 100800, 211400, 403550, 512450, 768700]}
+  }
+}
