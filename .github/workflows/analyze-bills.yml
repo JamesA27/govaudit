@@ -7,7 +7,7 @@ on:
         default: 119-s-1353 119-hr-8730 119-s-4395 119-hr-7613 119-hjres-210
       max_dollars:
         description: Stop before spending more than this
-        default: "2.90"
+        default: "4.00"
       folder:
         description: Folder under analysis/
         default: trial
@@ -17,7 +17,7 @@ concurrency: update-data
 jobs:
   analyze:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       BILLS: ${{ inputs.bills }}
       MAX: ${{ inputs.max_dollars }}
