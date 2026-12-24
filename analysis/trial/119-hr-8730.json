@@ -1,0 +1,306 @@
+{
+ "id": "119-hr-8730",
+ "number": "H.R. 8730",
+ "title": "Connected Vehicle Security Act of 2026",
+ "text": "https://www.govinfo.gov/content/pkg/BILLS-119hr8730enr/html/BILLS-119hr8730enr.htm",
+ "text_chars": 68129,
+ "written": "2026-12-24",
+ "pro": {
+  "case": "Modern cars are computers on wheels. They track where people go, stay connected to outside networks, and can in some cases be reached from a distance. A supporter would say that China, Russia, Iran and North Korea should not be in a position to control that technology on American roads, and that it is easier to keep a risk out than to remove it after millions of cars are sold. The bill writes broad limits into law, covering vehicles, key software and connectivity hardware. It also gives companies time to change suppliers, offers ways to seek approval, and requires a fresh look before the bans can last beyond 15 years.",
+  "points": [
+   {
+    "claim": "The bill targets a real weak spot: connected cars gather sensitive data and may be controlled from afar.",
+    "why": "Someone who controls a car's software or connections could track people or interfere with vehicles. Limiting who can supply those parts deals with the risk at its source, rather than relying on finding each flaw later. The quote is Congress's own finding in the bill.",
+    "affects": "Drivers, passengers and others on the road",
+    "quote": "vast amounts of sensitive data, including geolocation, operational, and personal information, and are capable of being remotely accessed and controlled",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "It covers whole vehicles as well as software and hardware, and it is written to block easy workarounds.",
+    "why": "A ban on parts alone could be avoided by changing a brand name or selling through another company. The bill reaches sales made through third parties, looks at who owns or controls a company, and covers products altered to get around the rules. Putting this in law also makes it harder to undo than an agency rule alone.",
+    "affects": "Automakers, parts and software suppliers, importers and dealers",
+    "quote": "that is renamed, rebranded, restructured, or altered to circumvent the prohibition",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "It phases in many of the limits so companies have time to find new suppliers.",
+    "why": "Car parts are chosen years before a model is sold. Hardware not covered by current Commerce Department rules gets until model year 2032, and some battery electronics could get until 2034. Some established manufacturers and fleet operators also get more time on the vehicle ban. This lowers the chance of sudden disruption.",
+    "affects": "Automakers, suppliers, fleet operators and their workers",
+    "quote": "the Secretary may not implement the prohibition with respect to such vehicle connectivity system hardware incorporated into motor vehicles before model year 2032",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "It pairs tough penalties with fair ways to get approval, get answers and fix mistakes.",
+    "why": "Fines start at $1.5 million per violation, which gives the bans force. But companies can apply for approval of products that do not pose a security risk, and can ask whether a product is banned. Those that promptly report and fix honest mistakes can avoid fines for a year. People who unknowingly bring in a banned car for personal use are not fined.",
+    "affects": "Businesses that make or sell vehicles, and people who bring a personal car into the country",
+    "quote": "establishing a safe harbor period of 1 year during which a person may cure a violation of subsection (a) and civil penalties will not accrue",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "It builds in public checks, so the bans do not continue without review.",
+    "why": "The Commerce Department must report to Congress every year and publish a list of the approvals it grants. The bans end after 15 years unless the department finds they are still needed, after taking public comment. That lets the policy change if the threat or the technology changes.",
+    "affects": "The public, Congress and the car industry",
+    "quote": "shall terminate on the date that is 15 years after the date of the enactment of this Act unless the Secretary",
+    "basis": "bill text",
+    "quote_checked": true
+   }
+  ],
+  "weakest_link": "The bill states the security danger as a finding but does not cite specific incidents or weigh the possible costs, such as higher prices or fewer choices for buyers. Its timing is also uneven: some vehicle bans start January 1, 2027, though the final rules may come up to a year after the bill becomes law, while most limits on heavy vehicles wait until the end of 2032."
+ },
+ "con": {
+  "case": "A thoughtful critic could accept that connected cars can pose real spying and sabotage risks and still oppose this bill. It bans whole vehicles based on where they come from or who owns the maker, not on a finding that a given vehicle is unsafe. Key bans start on January 1, 2027, before the detailed rules are due. The minimum fines are very high, even for smaller or unintended violations. The Commerce Department already has rules aimed at the riskiest software and hardware from China and Russia. The critic would say that building on those rules would be more precise and less costly.",
+  "points": [
+   {
+    "claim": "The bill bans whole vehicles based on origin or ownership, without requiring proof that a particular vehicle is a security risk.",
+    "why": "The bill's definition of a motor vehicle does not require it to have any wireless connection. Sellers can ask for permission, but they must first get a finding that the vehicle poses no such risk. Most companies based in a covered country cannot get the general form of permission for vehicles at all. Less competition could mean fewer choices and higher prices, though the bill gives no cost figures.",
+    "affects": "Car buyers, dealers, importers and automakers",
+    "quote": "any motor vehicle that is primarily designed or manufactured in a covered country or by a foreign entity of concern",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "The vehicle ban starts on January 1, 2027, but the final rules are not due until a year after the bill becomes law.",
+    "why": "The Senate passed the bill on December 17, 2026, so companies could have only days or weeks to prepare. The steps for seeking permission or official advice are also not due until January 1, 2027. The bill sets no separate deadline for the rules that let companies fix violations without fines. Some established companies and heavy vehicles get more time, but others may have to act before the details are settled.",
+    "affects": "Importers, dealers, newer automakers and the Commerce Department",
+    "quote": "Not later than 1 year after the date of the enactment of this Act, the Secretary shall issue a final rule",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "The minimum fine is at least $1.5 million per violating transaction, with little room to fit the penalty to the mistake.",
+    "why": "The bill says the Commerce Department \"shall\" assess the fine, and each day of a continuing violation counts separately. It sets no lower amount for small businesses or honest mistakes. Companies can avoid fines if they promptly report and fix a problem, and some individuals with personal vehicles are exempt. A small firm that misses a banned part deep in its supply chain could still face a ruinous bill.",
+    "affects": "Small dealers, importers and parts suppliers",
+    "quote": "in an amount that is not less than the greater of-- (A) $1,500,000; or (B) 5 times the value of the transaction",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "The ownership limits could catch companies that are not actually run by a covered country.",
+    "why": "A stake of more than 25 percent can be enough to trigger the ban, even without majority control. For vehicle makers, the limit drops to 20 percent in 2030. Companies with purely passive investors can seek permission, but they must apply, prove their case and be rechecked at least once a year. This could disrupt companies based in friendly countries and discourage ordinary investment.",
+    "affects": "Global automakers, suppliers, their investors and their U.S. workers",
+    "quote": "more than 20 percent of the total outstanding equity interest, voting interest, board representation, or other indicia of control",
+    "basis": "inference",
+    "quote_checked": true
+   },
+   {
+    "claim": "Narrow exceptions treat companies differently based on their history, not only on their security risk.",
+    "why": "Existing permissions generally end by January 1, 2030. Those held by vehicle makers that meet certain time-in-business tests can last longer. Other exceptions depend on past U.S. sales, past U.S. manufacturing or a recent federal review of a foreign investment. A newer company with equal or lower risk could face stricter treatment, which may favor established firms.",
+    "affects": "Newer automakers and companies competing with established firms",
+    "quote": "has conducted manufacturing operations in the United States for not fewer than 5 years and has been selling passenger vehicles in the United States for not fewer than 20 years before September 1, 2026",
+    "basis": "inference",
+    "quote_checked": true
+   }
+  ],
+  "weakest_link": "The bill softens many of these problems with permissions, advisory opinions, a one-year period to fix violations, and delays for many existing companies and parts. Supporters can also fairly argue that hidden risks in connected vehicles are hard to prove one by one, so waiting for proof could mean acting too late."
+ },
+ "neutral": {
+  "what_it_does": "The bill would ban making, importing or selling motor vehicles in the United States if the maker is tied to China, Russia, Iran or North Korea, or if the vehicle is mainly designed or made there; the vehicle ban is not limited to internet-connected cars. It would also ban building key driving and connectivity software (generally from model year 2027) and connectivity hardware (generally from 2030) from those sources into vehicles, with later dates for some items, established companies and heavy vehicles. The Commerce Department would rewrite its current rules, require companies to certify that they comply, review requests for approval, list trusted suppliers, and fine violators at least $1.5 million or five times the value of the deal, whichever is greater. The bill also orders reports on car supply chains, automakers' ties to the four countries, and defective Chinese air bags, and the bans would end after 15 years unless the department extends them in five-year steps.",
+  "gains": [
+   {
+    "who": "Drivers, passengers and operators of critical infrastructure",
+    "how": "They could face less risk of spying or remote interference through vehicle technology tied to the four countries. The size of the benefit is not shown in the bill.",
+    "quote": "substantial economic and national security risks to the United States, including risks of surveillance, espionage, cyber intrusion, and disruption of critical infrastructure",
+    "basis": "inference",
+    "quote_checked": true
+   },
+   {
+    "who": "Automakers and parts suppliers without ties to the four countries",
+    "how": "They would likely face less competition and could win business from companies that must replace banned suppliers.",
+    "quote": "The introduction of vehicles and components controlled by foreign adversaries threatens the industrial competitiveness and technological leadership of the United States.",
+    "basis": "inference",
+    "quote_checked": true
+   },
+   {
+    "who": "Companies that have sold or made passenger vehicles, or run passenger fleets, in the United States for at least 5 years",
+    "how": "The vehicle ban would not apply to their covered vehicles from before model year 2030. They must file yearly plans for meeting the ban by 2030.",
+    "quote": "has been selling passenger vehicles or operating a commercial fleet of passenger vehicles in the United States for not fewer than 5 years",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "who": "Owners and repair shops working on vehicles from before model year 2030",
+    "how": "Connectivity hardware that would otherwise be banned could still be used for repairs and warranty work on these vehicles.",
+    "quote": "for the purpose of repair, or under warranty, for a motor vehicle of a model year before model year 2030",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "who": "Certain makers of vehicles over 10,000 pounds with foreign owners",
+    "how": "They must be given an approval to keep operating if a recent federal review of the foreign investment found no open security concerns and other conditions are met.",
+    "quote": "there are no unresolved national security concerns with respect to the covered transaction to which the entity or a parent entity of the entity is a party",
+    "basis": "bill text",
+    "quote_checked": true
+   }
+  ],
+  "loses": [
+   {
+    "who": "Automakers based in, or controlled from, China, Russia, Iran or North Korea",
+    "how": "They would be shut out of making or selling vehicles in the United States, apart from limited exceptions, delays and approvals.",
+    "quote": "a foreign entity of concern may not manufacture, sell, offer for sale, resell, introduce or deliver for introduction in interstate commerce, or import into the United States",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "who": "Suppliers of vehicle software and connectivity hardware from the four countries",
+    "how": "Their covered products could not be built into vehicles for the U.S. market once the bans apply.",
+    "quote": "the hardware is manufactured in, or supplied from, a covered country",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "who": "Automakers and suppliers based elsewhere with large investors from the four countries",
+    "how": "Combined stakes above 25 percent can trigger the bans without majority control. For vehicle makers, the limit drops to 20 percent in 2030. Companies with purely passive investors can seek an approval.",
+    "quote": "more than 25 percent of the total outstanding equity interest, voting interest, board representation, or other indicia of control",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "who": "Vehicle importers, manufacturers and dealers",
+    "how": "They would have to certify that products are not banned, check their supply chains and face large minimum fines for violations.",
+    "quote": "each day on which the violation continues shall be treated as a separate violation",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "who": "Buyers and fleets that would have chosen vehicles covered by the ban",
+    "how": "They would have fewer choices and could pay more if competition falls or parts cost more. The bill gives no price figures.",
+    "quote": "",
+    "basis": "inference",
+    "quote_checked": false
+   }
+  ],
+  "cost": {
+   "estimate": "Cannot be estimated from the bill text.",
+   "reasoning": "The bill sets no spending amount and gives no cost figures. The Commerce Department would take on new work: writing rules, reviewing applications, answering requests for advice within 45 days, enforcing the bans and producing reports. The Transportation Department would write the air bag report. Fines could bring in money, but the number of violations is unknown. No Congressional Budget Office estimate was listed in the material provided.",
+   "assumptions": [
+    "The new duties would need staff time or funding beyond what the current rules require.",
+    "The minimum fines would be collected only if violations are found and not fixed under the one-year safe harbor.",
+    "Any change in import tax revenue from fewer vehicle or parts imports is not counted, because the text gives no basis for it."
+   ],
+   "confidence": "low"
+  },
+  "disagreements": [
+   {
+    "question": "Should vehicles be banned by origin and ownership, or judged one by one on their security risk?",
+    "supporters": "Hidden risks are hard to find after cars are on the road. Broad limits on who can supply vehicles and parts stop the risk early and make workarounds harder.",
+    "opponents": "The ban reaches vehicles with no proven risk, and even those with no wireless connection. Building on the existing Commerce Department rules would be more precise."
+   },
+   {
+    "question": "Are the deadlines and fines fair to businesses?",
+    "supporters": "Many limits are phased in, some as late as model year 2034. Companies can seek approval or advice, and can avoid fines if they promptly report and fix honest mistakes.",
+    "opponents": "The vehicle ban starts January 1, 2027, while final rules may come up to a year after the bill becomes law. The minimum fine is the same for small firms and large ones."
+   },
+   {
+    "question": "Do the ownership limits and exceptions draw the line in the right place?",
+    "supporters": "Looking at who owns or controls a company keeps banned firms from selling through others. Approvals exist for companies with purely passive investors.",
+    "opponents": "The limits could catch companies that the four countries do not actually run. Some exceptions depend on years in the U.S. market, which may favor established firms."
+   }
+  ],
+  "corrections": [
+   {
+    "side": "pro",
+    "problem": "It says companies can apply for approval of products that pose no security risk. It leaves out that most companies based in the four countries, and their subsidiaries and affiliates, cannot get this risk-based approval for vehicles, whatever the risk."
+   },
+   {
+    "side": "pro",
+    "problem": "It says limiting suppliers deals with the risk at its source. The bill addresses only technology tied to four countries. It does not limit what data other carmakers collect or require security fixes for flaws in other vehicles."
+   },
+   {
+    "side": "pro",
+    "problem": "It says fines start at $1.5 million per violation. The minimum is higher when five times the value of the deal is more than that, and each day of a continuing violation counts separately."
+   },
+   {
+    "side": "con",
+    "problem": "It says key bans start on January 1, 2027. Only the vehicle ban has that start date. The software ban goes by model year, and the hardware ban generally starts in 2030."
+   },
+   {
+    "side": "con",
+    "problem": "It says heavy vehicles get more time, but does not mention that the delay leaves out imports. The import part of the vehicle ban is not postponed to the end of 2032 for vehicles over 10,000 pounds."
+   },
+   {
+    "side": "con",
+    "problem": "It groups the federal review of foreign investment with exceptions based on company history. That exception depends on a finding of no unresolved national security concerns, so it is tied to security."
+   },
+   {
+    "side": "con",
+    "problem": "It says building on existing rules would be less costly and that those rules target the riskiest items. The bill text has no cost comparison and does not describe what the current rules cover in enough detail to show this."
+   }
+  ],
+  "by_priority": [
+   {
+    "priority": "Lower federal cost",
+    "verdict": "mixed",
+    "reason": "The bill adds rulemaking, review, enforcement and reporting work without naming a funding amount. Fines could offset some of that, but the net effect is unknown."
+   },
+   {
+    "priority": "Low-income families",
+    "verdict": "little effect",
+    "reason": "Nothing in the bill is aimed at low-income families. Fewer vehicle choices could push prices up over time, but the text does not show how much. The resale ban leaves out cars already used by consumers."
+   },
+   {
+    "priority": "Economic growth",
+    "verdict": "mixed",
+    "reason": "Some U.S. manufacturers and suppliers could gain business. Others would face supplier changes, compliance costs, less foreign investment and the risk of large fines."
+   },
+   {
+    "priority": "Safety and security",
+    "verdict": "favors",
+    "reason": "The bill's main purpose is to reduce spying, remote control and sabotage risks from vehicle technology tied to four countries. Delays and exceptions mean the protection would arrive in stages."
+   },
+   {
+    "priority": "Privacy and civil liberties",
+    "verdict": "mixed",
+    "reason": "It could make it harder for the four countries to reach drivers' data. It does not limit data collection by other companies. Some limits turn on citizenship, though a product cannot be banned only because of the citizenship of a non-banned company's workers."
+   },
+   {
+    "priority": "Environment and public health",
+    "verdict": "little effect",
+    "reason": "The bill sets no pollution or health standards. Limits on battery electronics could affect electric vehicle supply later, and the air bag section requires only a report."
+   }
+  ],
+  "unknowns": [
+   "What the current Commerce Department rules say in full. The bill builds on them and carries over their exclusions, but does not reprint them, so the exact change cannot be known from this text.",
+   "When, or whether, the bill will become law. Many deadlines count from that date.",
+   "Which automakers, models and suppliers would be banned, delayed or approved. The bill names none.",
+   "How the department will decide that a vehicle is \"primarily designed or manufactured\" in one of the four countries. The bill does not define the phrase.",
+   "How the bans would affect vehicle prices, jobs and the supply of parts.",
+   "How software updates and repairs for affected vehicles already on the road would be handled. The bill's definition of a transaction includes both.",
+   "Whether the department will have enough staff and money to meet the deadlines."
+  ],
+  "confidence": "medium"
+ },
+ "quotes": {
+  "found": 19,
+  "not_found": []
+ },
+ "usage": {
+  "pro": {
+   "model": "claude-opus-5-6",
+   "input": 86,
+   "cache_write": 22880,
+   "cache_read": 0,
+   "output": 2258,
+   "dollars": 0.1599
+  },
+  "con": {
+   "model": "claude-opus-5-6",
+   "input": 100,
+   "cache_write": 0,
+   "cache_read": 22880,
+   "output": 3969,
+   "dollars": 0.0844
+  },
+  "neutral": {
+   "model": "claude-opus-5-6",
+   "input": 3237,
+   "cache_write": 24090,
+   "cache_read": 0,
+   "output": 8749,
+   "dollars": 0.3084
+  }
+ }
+}

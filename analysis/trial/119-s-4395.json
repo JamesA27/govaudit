@@ -1,0 +1,246 @@
+{
+ "id": "119-s-4395",
+ "number": "S. 4395",
+ "title": "Terrorism Risk Insurance Program Reauthorization Act of 2026",
+ "text": "https://www.govinfo.gov/content/pkg/BILLS-119s4395enr/html/BILLS-119s4395enr.htm",
+ "text_chars": 1981,
+ "written": "2026-12-24",
+ "pro": {
+  "case": "Terrorist attacks are rare, hard to predict and potentially very costly, which makes them difficult for private insurers to cover alone. This bill would keep an existing federal backstop, which shares part of those losses, in place through 2034 instead of 2027. Supporters can argue that this gives businesses, workers and insurers a steady set of rules. It does so by changing dates, not by building a new program.",
+  "points": [
+   {
+    "claim": "The bill would keep the Terrorism Risk Insurance Program running for seven more years.",
+    "why": "Without an extension, the program's end date would stay in 2027. Moving it to 2034 avoids a gap in the federal backstop.",
+    "affects": "Insurers that sell property and casualty coverage, and the businesses and organizations that buy it",
+    "quote": "SEC. 2. 7-YEAR EXTENSION OF TERRORISM RISK INSURANCE PROGRAM.",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "The backstop helps keep terrorism coverage available to buy.",
+    "why": "After the September 11, 2001 attacks, many insurers pulled back from covering terrorism, and Congress created the program in 2002 in response. Under the program, insurers have had to offer this coverage, and the government shares losses above certain levels. Lenders may require such coverage, so losing it could hold up building projects and loans.",
+    "affects": "Property owners, builders, lenders, employers and their workers, especially in places seen as likely targets",
+    "quote": "",
+    "basis": "background knowledge",
+    "quote_checked": false
+   },
+   {
+    "claim": "Acting before the 2027 end date would let people plan ahead.",
+    "why": "Insurance policies, loans and building projects can run past a program's end date. An early, multi-year extension would lower the risk of last-minute changes to coverage or prices.",
+    "affects": "Businesses renewing policies, and lenders and developers with long-term projects",
+    "quote": "Insurance Act of 2002 (15 U.S.C. 6701 note) is amended by striking ``2027'' and inserting ``2034''.",
+    "basis": "inference",
+    "quote_checked": true
+   },
+   {
+    "claim": "The bill would also move the program's repayment dates back by seven years, in step with the extension.",
+    "why": "\"Mandatory recoupment\" is the process for the government to recover certain money it pays out. Updating these dates keeps that process lined up with the longer program. The bill does not show the full repayment rules, so their details cannot be known from this text alone.",
+    "affects": "Taxpayers, and policyholders who could face added charges after a covered attack",
+    "quote": "(b) Timing of Mandatory Recoupment.--Section 103(e)(7)(E)(i) of the Terrorism Risk Insurance Act of 2002 (15 U.S.C. 6701 note) is amended",
+    "basis": "bill text",
+    "quote_checked": true
+   }
+  ],
+  "weakest_link": "The case rests on the idea that private insurers still could not offer enough affordable terrorism coverage without federal help, and nothing in the bill shows that. The bill also extends the program without changing how losses are shared, so taxpayers would stay exposed to some costs after a major attack, even if some of the money is later recovered."
+ },
+ "con": {
+  "case": "The bill keeps a federal backstop for terrorism insurance in place for seven more years and changes only dates. A thoughtful critic would say Congress should have used this renewal to ask whether private insurers can carry more of the risk. Instead, the public stays exposed to possible large losses on the existing terms, and the next built-in deadline for review moves to 2034.",
+  "points": [
+   {
+    "claim": "The bill extends the public's exposure to terrorism losses without reducing the federal role.",
+    "why": "Every change in the bill replaces one year with another. Nothing in it raises the share of losses insurers must cover or starts a gradual handover to the private market. A critic would call this a missed chance to lower the risk to taxpayers.",
+    "affects": "Federal taxpayers and insurance companies",
+    "quote": "SEC. 2. 7-YEAR EXTENSION OF TERRORISM RISK INSURANCE PROGRAM.",
+    "basis": "inference",
+    "quote_checked": true
+   },
+   {
+    "claim": "Insurers get federal protection without paying for it up front, which may hold back private alternatives.",
+    "why": "As generally understood, the program does not charge insurers a premium in advance for the federal backstop. Free protection can weaken the reason to buy private backup coverage or develop other ways to spread the risk. The bill does not add a charge, but its text does not describe the program's existing terms.",
+    "affects": "Insurers, private companies that insure other insurers, and taxpayers",
+    "quote": "",
+    "basis": "background knowledge",
+    "quote_checked": false
+   },
+   {
+    "claim": "A seven-year extension weakens the pressure to review the program.",
+    "why": "An end date pushes Congress to decide whether a program is still needed and well designed. Moving that date from 2027 to 2034 removes the pressure for years. The bill does not require a new study or a midpoint review. Congress could still act sooner, but it would have no deadline to do so.",
+    "affects": "Taxpayers, and businesses that buy terrorism coverage",
+    "quote": "SEC. 2. 7-YEAR EXTENSION OF TERRORISM RISK INSURANCE PROGRAM.",
+    "basis": "inference",
+    "quote_checked": true
+   },
+   {
+    "claim": "The bill resets the dates for recovering federal payments but does not show what that means for the people who would pay.",
+    "why": "The section is about the timing of \"mandatory recoupment,\" meaning required recovery of federal money paid out. As generally understood, that money comes from added charges on property and casualty insurance policies, so policyholders who were not attacked could help pay. The bill shows only the swapped years, so readers cannot tell from it how quickly the charges would be collected or how large they could be.",
+    "affects": "Businesses and others who hold property and casualty policies covered by the program",
+    "quote": "(A) by striking ``2022'' and inserting ``2029''; and",
+    "basis": "background knowledge",
+    "quote_checked": true
+   }
+  ],
+  "weakest_link": "The case does not show that private insurers would offer enough affordable terrorism coverage without the backstop, and letting it end could disrupt building projects and loans that depend on that coverage. The cost to taxpayers is also only a possibility: it depends on a major attack, and some or all of the federal money could be recovered later."
+ },
+ "neutral": {
+  "what_it_does": "The bill would extend the federal Terrorism Risk Insurance Program by seven years, moving its end year from 2027 to 2034. The program covers part of private insurers' losses on property and casualty insurance after certain terrorist attacks. The bill would also move the dates in the rules for \"mandatory recoupment\", the required recovery of certain federal money paid out, by seven years. It only swaps years and makes no other changes to the program's terms.",
+  "gains": [
+   {
+    "who": "Insurers that sell property and casualty coverage",
+    "how": "They would keep a federal backstop that shares part of their losses after a covered attack. The bill shows the longer end date. How the backstop works comes from the official summary and existing law, not the bill text.",
+    "quote": "is amended by striking ``2027'' and inserting ``2034''",
+    "basis": "background knowledge",
+    "quote_checked": true
+   },
+   {
+    "who": "Businesses and organizations that buy terrorism coverage",
+    "how": "Coverage may stay easier to find, because insurers would not carry the largest losses alone. The bill offers no evidence on how much coverage or prices would change without it.",
+    "quote": "",
+    "basis": "background knowledge",
+    "quote_checked": false
+   },
+   {
+    "who": "Lenders and developers with long-term building projects",
+    "how": "They could plan around a program that lasts until 2034. This matters most where a loan requires terrorism coverage.",
+    "quote": "SEC. 2. 7-YEAR EXTENSION OF TERRORISM RISK INSURANCE PROGRAM.",
+    "basis": "inference",
+    "quote_checked": true
+   }
+  ],
+  "loses": [
+   {
+    "who": "Federal taxpayers",
+    "how": "They would stay exposed to possible payouts after a major attack for seven more years. Some or all of that money might be recovered later.",
+    "quote": "is amended by striking ``2027'' and inserting ``2034''",
+    "basis": "inference",
+    "quote_checked": true
+   },
+   {
+    "who": "Property and casualty policyholders, including those not hit by an attack",
+    "how": "As generally understood, the government recovers its money through added charges on these policies. Extending the program would extend the chance of such charges after a covered attack.",
+    "quote": "Timing of Mandatory Recoupment.--Section 103(e)(7)(E)(i) of the Terrorism Risk Insurance Act of 2002",
+    "basis": "background knowledge",
+    "quote_checked": true
+   },
+   {
+    "who": "Private companies that sell backup coverage to insurers",
+    "how": "They could see less demand, because insurers are generally understood not to pay an upfront charge for the federal backstop. The bill does not show how large this effect is.",
+    "quote": "",
+    "basis": "background knowledge",
+    "quote_checked": false
+   }
+  ],
+  "cost": {
+   "estimate": "Cannot be estimated from the text.",
+   "reasoning": "The bill contains no dollar figures. The cost would depend mostly on whether a covered attack happens, how large the losses are, and how much federal money is later recovered. With no covered attack, costs would likely be limited to running the program. After a major attack, federal payments could be large, and recovery could offset some or all of them over time.",
+   "assumptions": [
+    "The program's loss-sharing terms stay as they are in existing law, which the bill does not show.",
+    "The program would end in 2027 if no extension became law.",
+    "Federal payments are made only after a covered attack.",
+    "Recovery rules continue to apply, with the new dates."
+   ],
+   "confidence": "low"
+  },
+  "disagreements": [
+   {
+    "question": "Could private insurers cover terrorism risk without this federal backstop?",
+    "supporters": "They say attacks are rare, hard to predict and potentially very costly. In their view, coverage could shrink or cost more without federal help.",
+    "opponents": "They say a backstop with no upfront charge weakens the reason to develop private options. They want to know whether insurers can carry more of the risk."
+   },
+   {
+    "question": "Should the program be extended without changing its terms?",
+    "supporters": "They say keeping the same rules gives insurers, businesses and lenders stability.",
+    "opponents": "They say renewal was a chance to reduce taxpayer exposure, such as by raising the insurers' share of losses."
+   },
+   {
+    "question": "Is seven years the right length?",
+    "supporters": "They say a long extension, passed before the deadline, helps people plan policies, loans and projects.",
+    "opponents": "They say a later end date eases the pressure on Congress to review the program."
+   }
+  ],
+  "corrections": [
+   {
+    "side": "pro",
+    "problem": "The writer states as fact that the backstop helps keep terrorism coverage available. The bill contains no findings or data on this. The point rests on background knowledge, as the writer's label and closing section acknowledge."
+   },
+   {
+    "side": "con",
+    "problem": "The writer calls the end date a \"built-in deadline for review\". The bill changes an end date and does not mention a review. An end date may prompt Congress to look at the program, but that is an inference."
+   },
+   {
+    "side": "con",
+    "problem": "The writer says the later date \"removes the pressure for years\" to review the program. That overreaches. The bill does not limit Congress's power to act sooner, and it does not show whether existing law already requires studies or reports."
+   }
+  ],
+  "by_priority": [
+   {
+    "priority": "Lower federal cost",
+    "verdict": "opposes",
+    "reason": "The bill would extend possible federal payouts for seven years and contains no new savings. Actual costs could be small if no covered attack occurs, and recovery could offset some or all payouts."
+   },
+   {
+    "priority": "Low-income families",
+    "verdict": "little effect",
+    "reason": "Nothing in the bill is aimed at low-income families. Any effect through jobs, rents or insurance charges would be indirect and cannot be measured from the text."
+   },
+   {
+    "priority": "Economic growth",
+    "verdict": "favors",
+    "reason": "Continued coverage could support lending, building and business planning. The size of this benefit is unknown, and critics say the backstop may hold back private insurance options."
+   },
+   {
+    "priority": "Safety and security",
+    "verdict": "little effect",
+    "reason": "The bill deals with paying for losses after an attack. It has no measures to prevent attacks or protect people, though insurance payments could help with rebuilding."
+   },
+   {
+    "priority": "Privacy and civil liberties",
+    "verdict": "little effect",
+    "reason": "The bill changes only dates. It adds no surveillance, data collection or limits on rights."
+   },
+   {
+    "priority": "Environment and public health",
+    "verdict": "little effect",
+    "reason": "The bill has no environmental or health provisions."
+   }
+  ],
+  "unknowns": [
+   "How losses are split between insurers and the government, and what size of attack triggers federal help. The bill does not show these terms.",
+   "What each changed recovery date controls, including how quickly money must be collected and whether the new dates would allow more time after an attack in the next few years.",
+   "How large the added charges on policies could be after an attack.",
+   "How much terrorism coverage private insurers would offer, and at what price, if the program ended.",
+   "Whether existing law already requires regular studies or reports on the program.",
+   "The official cost estimate, if there is one. None was included in the material reviewed here."
+  ],
+  "confidence": "high"
+ },
+ "quotes": {
+  "found": 10,
+  "not_found": []
+ },
+ "usage": {
+  "pro": {
+   "model": "claude-opus-5-6",
+   "input": 86,
+   "cache_write": 1827,
+   "cache_read": 0,
+   "output": 1688,
+   "dollars": 0.0432
+  },
+  "con": {
+   "model": "claude-opus-5-6",
+   "input": 100,
+   "cache_write": 0,
+   "cache_read": 1827,
+   "output": 2232,
+   "dollars": 0.0454
+  },
+  "neutral": {
+   "model": "claude-opus-5-6",
+   "input": 2419,
+   "cache_write": 3037,
+   "cache_read": 0,
+   "output": 3953,
+   "dollars": 0.1039
+  }
+ }
+}

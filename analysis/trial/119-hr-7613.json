@@ -1,0 +1,297 @@
+{
+ "id": "119-hr-7613",
+ "number": "H.R. 7613",
+ "title": "ROTOR Act",
+ "text": "https://www.govinfo.gov/content/pkg/BILLS-119hr7613enr/html/BILLS-119hr7613enr.htm",
+ "text_chars": 194103,
+ "written": "2026-12-24",
+ "pro": {
+  "case": "On January 29, 2025, an Army helicopter and a passenger jet collided near Ronald Reagan Washington National Airport, killing 67 people. Supporters can argue that this bill answers that crash on several fronts, not just one. It would give pilots better warnings, limit when military helicopters can fly without broadcasting their position, and require reviews of risky routes. It would also improve controller training and set public deadlines. The bill cites the National Transportation Safety Board (NTSB), which investigated the crash and issued 50 safety recommendations. The strongest argument is that flying safely should not depend so heavily on people spotting each other in time.",
+  "points": [
+   {
+    "claim": "Aircraft that must already broadcast their position would also need equipment that receives traffic signals and warns the pilot.",
+    "why": "Broadcasting helps others see you, but receiving helps you see them. The bill lists heavy reliance on pilots visually avoiding each other among the causes of the 2025 crash. Cockpit displays and spoken or sounded alerts would add another layer of protection. The general deadline is December 31, 2031, and portable equipment could be allowed for many smaller aircraft.",
+    "affects": "Airline passengers, pilots, airlines and owners of many private aircraft",
+    "quote": "to be equipped with and operating with onboard ADS-B In equipment that provides the pilot or flight crew with advisories, passive surveillance, situational awareness to the location and direction of surrounding traffic, and aural traffic alerts",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "Military helicopters would generally have to broadcast their position when flying in the busy airspace where civilian aircraft must do so.",
+    "why": "Warning equipment works best when nearby aircraft are sending signals. To fly without broadcasting, a helicopter would need to be on a sensitive mission, and the military would need to have assessed the risk and taken steps to reduce it as appropriate. This aims to protect real security needs while making broadcasting the normal practice.",
+    "affects": "Military helicopter crews and everyone who shares the airspace with them",
+    "quote": "may not authorize any Department of Defense manned rotary wing aircraft to operate a mission within covered airspace, unless such aircraft is actively transmitting an ADS-B Out broadcast, or successor technology",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "The Federal Aviation Administration (FAA) would have to review flight routes near Reagan National and change helicopter routes where needed.",
+    "why": "The bill says the NTSB found that placing a helicopter route close to a runway approach path was part of the crash's probable cause. This goes at that problem directly. The bill also requires safety reviews at other passenger airports that meet risk criteria, so dangers could be found before another crash.",
+    "affects": "Travelers, nearby communities, and helicopter operators such as police, medical and military crews",
+    "quote": "revise helicopter routes to ensure that such routes and the routes utilized by fixed-wing aircraft are safely organized to keep air traffic deconflicted at all times",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "Air traffic controllers would get new hands-on training in keeping aircraft apart by sight.",
+    "why": "Equipment alone cannot prevent every mistake. The bill pairs this training with time limits for supervisors on duty, a tool for spotting risks, and work on clearer conflict alerts. Together, these steps address the people and procedures behind each flight.",
+    "affects": "Air traffic controllers, their supervisors, and the pilots and passengers who rely on them",
+    "quote": "initial, recurrent, and refresher training for air traffic controllers on tower-applied and pilot-applied visual separation procedures that is instructor-led and scenario-based",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "Outside checks would make it harder for promised safety changes to stall or for exceptions to be misused.",
+    "why": "The Department of Transportation's inspector general would audit the exceptions to position broadcasting every two years through 2035. The FAA would also run a public web page tracking the main equipment rule, and brief Congress and victims' families on its progress. Regular scrutiny could make delays easier to spot and correct.",
+    "affects": "Victims' families, Congress, the public, and agencies that use the exceptions",
+    "quote": "shall conduct an audit of FAA oversight and enforcement of all memorandums of agreement governing operations that utilize an exception under section 91.225(f)(1)",
+    "basis": "inference",
+    "quote_checked": true
+   }
+  ],
+  "weakest_link": "The bill lets the military and the FAA agree to treat some other flights, including routine and training flights, like sensitive missions, which could weaken the broadcasting rule. It also tells the FAA to presume the equipment rule is worth its cost unless there is clear and compelling evidence otherwise, yet the text gives no cost figures, and some larger aircraft could get up to two extra years to comply."
+ },
+ "con": {
+  "case": "A thoughtful critic would share the bill's goal but question whether it delivers. The bill responds to a midair collision that killed 67 people, yet it leaves a path for some routine military flights to be treated like secret missions. It also requires new equipment on many civilian aircraft while telling the Federal Aviation Administration (FAA) to presume the rule is worth its cost. Its main equipment deadline is the end of 2031, and some aircraft could get up to two more years. Meanwhile, the FAA must handle a long list of reviews, training updates and reports, and the bill names no new money for them.",
+  "points": [
+   {
+    "claim": "The bill leaves a path for routine and practice military flights to be treated like sensitive missions.",
+    "why": "The bill says routine and practice flights are not sensitive missions, which can be excused from broadcasting their location. It then tells the Defense Department and the FAA to set up a way to agree on treating other flights the same way, including those kinds. The text sets no limit on how often this can happen. A critic would say this weakens the bill's central promise.",
+    "affects": "Airline passengers, pilots and air traffic controllers who share airspace with military helicopters",
+    "quote": "may be treated in the same manner as a Department of Defense sensitive Government mission, including routine or flight crew proficiency flights",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "The bill tells the FAA to presume that its costly new equipment rule is worth the money.",
+    "why": "Aircraft that must already broadcast their location would also need equipment that receives traffic information and sounds alerts. Normally, weighing costs and benefits helps test whether a rule is well designed. Here the FAA must start from a yes unless there is clear and compelling evidence against it. The bill offers owners technical help but names no funding to help them pay.",
+    "affects": "Private aircraft owners, small charter companies, helicopter operators and airlines",
+    "quote": "The Administrator shall presume the final rule required under subsection (a) is, absent clear and compelling evidence to the contrary, cost beneficial.",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "Full protection could be years away, even for some large passenger planes.",
+    "why": "The main equipment deadline is December 31, 2031. Owners of larger or airline-type aircraft that were certified before the rule takes effect can ask for up to two more years. For more advanced collision warning systems, the bill requires a plan and a study of low-altitude alerts, but it does not order aircraft to install them by a set date.",
+    "affects": "Airline passengers and crews, especially near busy airports",
+    "quote": "not to exceed a total period of 2 years after the deadline described in subsection (a)(2)",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "The FAA may struggle to do so many safety tasks well at the same time.",
+    "why": "Within roughly the first year, the FAA must review flight routes at many airports, update controller training, build a risk tool, study helicopter routes and draft the equipment rule. The bill orders the agency to provide enough staff for the airport reviews but names no new money. Tight deadlines could lead to rushed reviews or pull experts away from daily safety work.",
+    "affects": "FAA staff, air traffic controllers and the travelers who rely on them",
+    "quote": "The Administrator shall ensure adequate staffing and support from the relevant FAA offices to conduct the safety reviews within the deadlines specified in this section.",
+    "basis": "inference",
+    "quote_checked": true
+   }
+  ],
+  "weakest_link": "The bill still makes location broadcasting the default for military helicopters, and the FAA has a say in the added exceptions, so the feared loophole may be used rarely. The cost and delay concerns are also softened because many smaller aircraft could use portable equipment, extensions need case-by-case approval, and several safety reviews must start within months."
+ },
+ "neutral": {
+  "what_it_does": "The bill responds to the January 29, 2025, midair collision near Ronald Reagan Washington National Airport. It requires aircraft that must already broadcast their position to also carry equipment that receives traffic signals and warns pilots, generally by December 31, 2031. It makes position broadcasting the default for military helicopters in much of the shared airspace, with exceptions, and adds military rules on safety systems, training, equipment checks and data sharing. It also orders the Federal Aviation Administration (FAA) to review flight routes at Reagan National and other higher-risk airports, update controller training and alerts, set duty time limits for supervisors, and report on its progress. Less obvious from the title, it temporarily bars using aircraft broadcast data to collect fees from owners without their consent, and lets the FAA require airlines to spread out flights at Reagan National.",
+  "gains": [
+   {
+    "who": "Airline passengers and flight crews, especially near busy airports",
+    "how": "Pilots would get cockpit traffic information and sounded alerts, which could help them notice nearby aircraft sooner.",
+    "quote": "situational awareness to the location and direction of surrounding traffic, and aural traffic alerts not later than December 31, 2031",
+    "basis": "inference",
+    "quote_checked": true
+   },
+   {
+    "who": "Civilian pilots and controllers who share airspace with military helicopters",
+    "how": "Military helicopters would normally broadcast their position, making them easier to track. Sensitive missions, and some other flights the military and the FAA agree on, could be excused.",
+    "quote": "procedures describing the use of ADS-B Out as the default practice by Department of Defense manned rotary wing aircraft when operating in the covered airspace",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "who": "Private aircraft owners who are billed using broadcast data",
+    "how": "Their broadcast data could not be used to identify their aircraft and collect fees without consent. Taxes are excepted, and this limit ends after September 30, 2029.",
+    "quote": "to identify aircraft for the purpose of obtaining revenue from the owner or operator of such aircraft, without the consent of such owner or operator",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "who": "Families of the 2025 crash victims",
+    "how": "They would get FAA briefings every 180 days until the equipment rule is published. They would also get access to an Army inspector general report, with some information withheld.",
+    "quote": "the Administrator shall brief the families of the victims of the midair collision",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "who": "Makers and installers of cockpit traffic equipment",
+    "how": "A legal requirement covering many aircraft would likely raise demand for their products and services.",
+    "quote": "to be equipped with and operating with onboard ADS-B In equipment",
+    "basis": "inference",
+    "quote_checked": true
+   }
+  ],
+  "loses": [
+   {
+    "who": "Owners of private aircraft, small charter companies and civilian helicopter operators without the required equipment",
+    "how": "They would likely have to pay for new equipment. Many could use portable devices, which may limit the cost. The bill offers technical help but names no funding for owners.",
+    "quote": "shall require all covered aircraft required to operate with ADS-B Out in accordance with section 91.225 of title 14, Code of Federal Regulations, to be equipped with and operating with onboard ADS-B In equipment",
+    "basis": "inference",
+    "quote_checked": true
+   },
+   {
+    "who": "Airlines and operators of larger turbine airplanes",
+    "how": "They would need systems built into the cockpit, not portable devices. Existing aircraft could get up to two extra years if the FAA approves.",
+    "quote": "do not consist of portable receivers or displays, as allowable under paragraph (4)(B)",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "who": "Airports and billing companies that use broadcast data to charge fees",
+    "how": "They would lose this way of identifying aircraft for billing, unless the owner or operator consents, through September 30, 2029.",
+    "quote": "Data from ADS-B may not be used by any person, governmental agency (except a State or local government for the assessment of taxes and preventing tax evasion), or other entity to identify aircraft",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "who": "Airlines that schedule flights at Reagan National",
+    "how": "They would have to give the FAA scheduling data. The FAA could also make them spread out flights, which would reduce their control over departure and arrival times.",
+    "quote": "to require any air carrier to adopt such dynamic scheduling practices at the Ronald Reagan Washington National Airport",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "who": "Military aviation units, especially helicopter units",
+    "how": "They would take on more equipment checks, yearly training, risk assessments and reporting.",
+    "quote": "Such intervals may not be less frequent than once every 90 days.",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "who": "Police, medical, military and other helicopter operators near Reagan National",
+    "how": "Their routes could be changed after the safety review, which might mean longer or less direct flights.",
+    "quote": "revise helicopter routes to ensure that such routes and the routes utilized by fixed-wing aircraft are safely organized to keep air traffic deconflicted at all times",
+    "basis": "inference",
+    "quote_checked": true
+   }
+  ],
+  "cost": {
+   "estimate": "Cannot be estimated from the bill text.",
+   "reasoning": "The bill gives no total cost and names no specific new funding. It would likely add federal costs, because the military must equip many aircraft and the FAA must carry out reviews, training, new tools and reports. Congressional Budget Office estimates exist for two earlier committee versions, then called the ALERT Act. Their contents were not available for this analysis, and they may not match the final bill.",
+   "assumptions": [
+    "Agencies would carry out the required work, using either existing budgets or money Congress provides later.",
+    "Some military aircraft do not yet have the required receiving equipment. The bill does not say how many.",
+    "Equipment costs for private owners and airlines are not federal costs and are not counted here."
+   ],
+   "confidence": "low"
+  },
+  "disagreements": [
+   {
+    "question": "Are the limits on military flights without position broadcasting strong enough?",
+    "supporters": "Broadcasting becomes the normal practice. Sensitive missions need a risk assessment, and the FAA must agree before other flights are treated the same way.",
+    "opponents": "The bill lets the military and the FAA agree to treat even routine and practice flights like sensitive missions. It sets no limit on how often."
+   },
+   {
+    "question": "Is it right to require the new warning equipment while presuming it is worth the cost?",
+    "supporters": "Relying on pilots to see each other was listed among the crash's causes, so another layer of warning is needed. Portable devices are allowed for many aircraft.",
+    "opponents": "The FAA should weigh costs and benefits without starting from a yes. Owners would have to pay, and the bill offers them no funding."
+   },
+   {
+    "question": "Will the changes come quickly and be done well?",
+    "supporters": "The bill sets firm deadlines, starts airport reviews within 90 days, and adds audits, briefings and a public tracking page.",
+    "opponents": "The main equipment deadline is the end of 2031, and some aircraft could get two more years. The FAA would face many tasks at once with no new money named."
+   }
+  ],
+  "corrections": [
+   {
+    "side": "pro",
+    "problem": "The writer says a military helicopter would need to be on a sensitive mission to fly without broadcasting. The bill also calls for a way to treat other flights like sensitive missions, including routine and practice flights. The writer mentions this only in the closing section on weaknesses."
+   },
+   {
+    "side": "pro",
+    "problem": "The writer calls the controller training \"hands-on.\" The bill says it must be led by an instructor and based on scenarios. It asks the FAA only to consider using simulators."
+   },
+   {
+    "side": "con",
+    "problem": "The writer calls the equipment rule \"costly.\" The bill gives no cost figures, so the text does not show how expensive it would be."
+   },
+   {
+    "side": "con",
+    "problem": "The writer says some routine flights could be treated like \"secret missions.\" The bill's term is \"sensitive Government mission,\" meaning one where broadcasting would compromise the mission's security. That is not the same as secret."
+   },
+   {
+    "side": "con",
+    "problem": "The point about delay leaves out a duty to act sooner. If equipment that meets the final rule is available, operators must take appropriate steps to install it quickly, before the 2031 deadline."
+   }
+  ],
+  "by_priority": [
+   {
+    "priority": "Lower federal cost",
+    "verdict": "opposes",
+    "reason": "The bill adds work for the FAA, the military and inspectors general, and requires new equipment on many military aircraft. It names no savings to offset this."
+   },
+   {
+    "priority": "Low-income families",
+    "verdict": "little effect",
+    "reason": "Nothing in the bill is aimed at low-income families. Airlines might pass some equipment costs on in fares, but the text does not show whether or how much."
+   },
+   {
+    "priority": "Economic growth",
+    "verdict": "mixed",
+    "reason": "Equipment makers and installers could gain business, and fewer accidents would avoid losses. Aircraft owners and airlines would face new costs, and flight schedules at Reagan National could be restricted."
+   },
+   {
+    "priority": "Safety and security",
+    "verdict": "favors",
+    "reason": "The bill adds cockpit warnings, more position broadcasting, route reviews and controller training, while keeping exceptions for sensitive military missions. How much it helps depends on how often exceptions are used and how well deadlines are met."
+   },
+   {
+    "priority": "Privacy and civil liberties",
+    "verdict": "mixed",
+    "reason": "It limits use of aircraft broadcast data for collecting fees and requires identifying details to be removed from some safety data. But a key limit ends in 2029, tax uses are allowed, and some safety information would be shielded from public records requests."
+   },
+   {
+    "priority": "Environment and public health",
+    "verdict": "little effect",
+    "reason": "The bill does not address pollution, noise or health programs. Changed helicopter routes could shift noise or affect medical flights, but the text does not say how."
+   }
+  ],
+  "unknowns": [
+   "How much the required equipment would cost per aircraft, and how many civilian and military aircraft still need it.",
+   "How often the military and the FAA would agree to excuse routine or practice flights from broadcasting.",
+   "Whether Congress would provide extra money and staff for the FAA and the military to do this work.",
+   "What the Congressional Budget Office estimates say, and how far the final bill differs from the versions they covered.",
+   "The full effect of changes to other laws. The text does not show the complete wording of the law on use of broadcast data, or of the military aviation provisions being repealed.",
+   "Which airports beyond Reagan National would be reviewed, and which helicopter routes would change.",
+   "How much the new equipment and procedures would reduce the risk of collisions. The bill gives no estimate."
+  ],
+  "confidence": "medium"
+ },
+ "quotes": {
+  "found": 20,
+  "not_found": []
+ },
+ "usage": {
+  "pro": {
+   "model": "claude-opus-5-6",
+   "input": 86,
+   "cache_write": 65049,
+   "cache_read": 0,
+   "output": 2956,
+   "dollars": 0.3847
+  },
+  "con": {
+   "model": "claude-opus-5-6",
+   "input": 100,
+   "cache_write": 0,
+   "cache_read": 65049,
+   "output": 2901,
+   "dollars": 0.0714
+  },
+  "neutral": {
+   "model": "claude-opus-5-6",
+   "input": 3218,
+   "cache_write": 66259,
+   "cache_read": 0,
+   "output": 6034,
+   "dollars": 0.4648
+  }
+ }
+}

@@ -1,0 +1,268 @@
+{
+ "id": "119-s-1353",
+ "number": "S. 1353",
+ "title": "A bill to extend the authority for modifications to the Second Division Memorial in the District of Columbia.",
+ "text": "https://www.govinfo.gov/content/pkg/BILLS-119s1353enr/html/BILLS-119s1353enr.htm",
+ "text_chars": 4561,
+ "written": "2026-12-24",
+ "pro": {
+  "case": "Despite its title, this bill does two things. Its larger effect would be to extend Title VII of the Foreign Intelligence Surveillance Act (FISA), a foreign intelligence law, until June 17, 2027. A supporter would say this keeps a security tool available for a limited time, sets a firm end date, and requires more openness before the extension takes effect. The bill would also give a veterans' memorial project in Washington, D.C., more time.",
+  "points": [
+   {
+    "claim": "The bill would keep a major foreign intelligence tool available while Congress decides its future.",
+    "why": "Title VII includes Section 702. As generally understood, that section lets the government collect messages of foreigners located abroad, with help from U.S. communications companies. Supporters see it as important for spotting terrorism, cyberattacks and spying. The bill moves the end date from June 12, 2026, to June 17, 2027. Once its conditions are met, the change would apply as if enacted on June 11, 2026, which is meant to avoid a gap in the law.",
+    "affects": "Intelligence agencies, communications companies, foreigners abroad who are targeted, and Americans who communicate with them",
+    "quote": "by striking ``June 12, 2026'' and inserting ``June 17, 2027''",
+    "basis": "background knowledge",
+    "quote_checked": true
+   },
+   {
+    "claim": "The extension is temporary and has a firm stopping point.",
+    "why": "The bill says no information may be acquired under Section 702 after the new end date. Certifications, the approvals that collection relies on, would also stop being valid that day. A supporter would say this keeps collection from running on past the deadline and pushes Congress to make a real decision.",
+    "affects": "Intelligence agencies, Congress, and people whose messages could be collected",
+    "quote": "no information may be acquired under subsection (a) of such section 702 after the date specified in such section 403(b)(1)",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "The surveillance extension would not take effect unless a recent court opinion is reviewed and released.",
+    "why": "The Foreign Intelligence Surveillance Court does much of its work in secret. The bill ties the extension to releasing its March 17, 2026, opinion within 45 days of the bill becoming law. That could help the public and Congress debate the law with better information. The bill does not say what the opinion contains or how much could be blacked out.",
+    "affects": "The public, Congress, and the Director of National Intelligence",
+    "quote": "conducts a declassification review of, and releases, the March 17, 2026, memorandum opinion and order of the Foreign Intelligence Surveillance Court",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "Congress would get a full accounting of a federal payment fund before the extension takes effect.",
+    "why": "The Judgment Fund is generally used to pay court judgments and settlements against the federal government. The Treasury Secretary would have to send the accounting to four congressional committees within the same 45 days. A supporter would say this helps Congress oversee public money. The bill does not require the accounting to be made public.",
+    "affects": "Taxpayers, the Treasury Department, and the House and Senate Judiciary and Appropriations Committees",
+    "quote": "a full and unredacted accounting of the Judgment Fund pursuant to section 1304 of title 31, United States Code",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "The Second Division Memorial project would have until September 30, 2033, to use its existing authority.",
+    "why": "More time could help complete changes to the memorial in Washington, D.C. An official summary of an earlier version says the changes would honor Second Infantry Division members who died serving the country. The bill extends an existing authority and does not itself provide money. It does not spell out what changes are allowed, because that is in a 2017 law not shown here.",
+    "affects": "Second Infantry Division veterans, families of the fallen, and visitors to the memorial",
+    "quote": "shall continue to apply through September 30, 2033",
+    "basis": "bill text",
+    "quote_checked": true
+   }
+  ],
+  "weakest_link": "The bill extends a powerful surveillance law without adding new limits on how Americans' messages may be collected or searched, and its title mentions only the memorial. The case for avoiding a gap is also weakened by the bill's own conditions, because the extension may not take effect if the 45-day requirements are missed."
+ },
+ "con": {
+  "case": "This bill's title mentions only a war memorial, but its longer and weightier part extends a major foreign intelligence surveillance law by about a year. A thoughtful critic would say that this decision deserves its own clearly labeled bill. The critic would also object that the bill adds no new privacy limits on how the surveillance is done. It requires the release of a related court opinion only after the bill becomes law. It also ties the extension to conditions that could leave the law's status unclear for a time.",
+  "points": [
+   {
+    "claim": "The bill extends surveillance powers for about a year without adding new rules on how they are used.",
+    "why": "The amendments change only the end date. A separate part sets a firm stop when that date arrives. Section 702, part of this law, has generally let the government collect messages of foreigners abroad without individual warrants, and Americans' messages can be swept in. Critics have long wanted stronger limits, such as a warrant before searching for Americans' messages. This bill adds none.",
+    "affects": "People in the United States who communicate with people abroad, and foreigners abroad whose messages may be collected",
+    "quote": "by striking ``June 12, 2026'' and inserting ``June 17, 2027''",
+    "basis": "background knowledge",
+    "quote_checked": true
+   },
+   {
+    "claim": "The title does not tell readers that the bill extends a surveillance law.",
+    "why": "The official title refers only to the Second Division Memorial. The surveillance extension is in Section 2. Someone who saw only the title would miss the part with the widest reach. Joining two unrelated subjects also means lawmakers cast one final vote on both.",
+    "affects": "Members of the public trying to follow what Congress is deciding",
+    "quote": "EXTENSION OF AUTHORITIES OF TITLE VII OF THE FOREIGN INTELLIGENCE SURVEILLANCE ACT OF 1978",
+    "basis": "bill text",
+    "quote_checked": true
+   },
+   {
+    "claim": "The bill requires release of a surveillance court opinion only after the extension has become law.",
+    "why": "If the opinion matters enough to be a condition of the extension, a critic would say the public should have been able to read it before Congress acted. The bill calls for a declassification review but does not say how much may be blacked out. The Director of National Intelligence, who must release the opinion, also certifies that the conditions were met.",
+    "affects": "The public, and lawmakers who want an open debate based on the court's findings",
+    "quote": "the Director of National Intelligence conducts a declassification review of, and releases, the March 17, 2026, memorandum opinion and order of the Foreign Intelligence Surveillance Court",
+    "basis": "inference",
+    "quote_checked": true
+   },
+   {
+    "claim": "The delayed and backdated start could create legal confusion.",
+    "why": "The extension takes effect only after several steps are finished, including two that must happen within 45 days of the bill becoming law. It then applies as if passed on June 11, 2026. Until then, it may be unclear which rules govern. If the deadline is missed, the extension may never take effect. One of the steps is a Treasury report on the Judgment Fund, which has no clear link to surveillance.",
+    "affects": "Intelligence agencies, companies asked to help with surveillance, courts, and people whose messages are collected",
+    "quote": "shall take effect on the date described in paragraph (2) and shall apply as if enacted on June 11, 2026",
+    "basis": "inference",
+    "quote_checked": true
+   }
+  ],
+  "weakest_link": "The extension is short, sets a firm end to Section 702 collection, and requires disclosures that might not happen otherwise. The case also says little about the security risks of letting the powers lapse, and the bill text alone does not show that they have been misused."
+ },
+ "neutral": {
+  "what_it_does": "The bill gives more time, through September 30, 2033, to use an existing authority to modify the Second Division Memorial in Washington, D.C. It also does something its title does not mention: it moves the end date of Title VII of the Foreign Intelligence Surveillance Act (FISA), a foreign intelligence law, from June 12, 2026, to June 17, 2027. Collection under Section 702, one part of that law, would have to stop after the new end date. The surveillance extension takes effect only after certain steps are completed, including release of a March 2026 surveillance court opinion and delivery of a Treasury accounting to Congress, both within 45 days of the bill becoming law; it would then apply as if enacted on June 11, 2026.",
+  "gains": [
+   {
+    "who": "U.S. intelligence agencies that use Title VII",
+    "how": "They would have about one more year of legal authority, if the bill's conditions are met. Section 702 is generally understood to allow collection of messages of foreigners located abroad.",
+    "quote": "by striking ``June 12, 2026'' and inserting ``June 17, 2027''",
+    "basis": "background knowledge",
+    "quote_checked": true
+   },
+   {
+    "who": "Second Infantry Division veterans, families of the fallen, and the group behind the memorial project",
+    "how": "They would have more time to carry out changes already allowed by an earlier law. The bill itself does not describe the changes or provide money for them.",
+    "quote": "shall continue to apply through September 30, 2033",
+    "basis": "inference",
+    "quote_checked": true
+   },
+   {
+    "who": "Researchers, journalists and others who follow the surveillance court",
+    "how": "They could read a court opinion that must be reviewed and released before the extension can take effect. The bill does not say how much may be blacked out.",
+    "quote": "conducts a declassification review of, and releases, the March 17, 2026, memorandum opinion and order of the Foreign Intelligence Surveillance Court",
+    "basis": "inference",
+    "quote_checked": true
+   },
+   {
+    "who": "The House and Senate Judiciary and Appropriations Committees",
+    "how": "They would receive a full accounting of the Judgment Fund if the Treasury Department meets the condition. The fund is generally used to pay court judgments and settlements against the federal government.",
+    "quote": "a full and unredacted accounting of the Judgment Fund pursuant to section 1304 of title 31, United States Code",
+    "basis": "background knowledge",
+    "quote_checked": true
+   }
+  ],
+  "loses": [
+   {
+    "who": "People in the United States who communicate with foreigners abroad",
+    "how": "Their messages can be swept in when a foreign target's messages are collected, as Section 702 is generally understood to work. The bill would extend that possibility by about a year and adds no new rules on searching or using those messages.",
+    "quote": "by striking ``June 12, 2026'' and inserting ``June 17, 2027''",
+    "basis": "background knowledge",
+    "quote_checked": true
+   },
+   {
+    "who": "Foreigners abroad whose messages are targeted",
+    "how": "They could be subject to collection for about another year. Collection under Section 702 would have to stop after the new end date.",
+    "quote": "no information may be acquired under subsection (a) of such section 702 after the date specified in such section 403(b)(1)",
+    "basis": "inference",
+    "quote_checked": true
+   },
+   {
+    "who": "Communications companies asked to assist with collection",
+    "how": "They could face continued requests for help. They may also face uncertainty about which rules apply until the conditions are met.",
+    "quote": "shall take effect on the date described in paragraph (2) and shall apply as if enacted on June 11, 2026",
+    "basis": "background knowledge",
+    "quote_checked": true
+   },
+   {
+    "who": "The Office of the Director of National Intelligence and the Treasury Department",
+    "how": "They would have extra review, reporting and notice work, some of it on a 45-day deadline, for the extension to take effect.",
+    "quote": "Not later than 45 days after the date of the enactment of this Act",
+    "basis": "inference",
+    "quote_checked": true
+   }
+  ],
+  "cost": {
+   "estimate": "Cannot be estimated from the bill text.",
+   "reasoning": "The bill contains no dollar figures and does not itself provide any money. The court opinion review, Treasury accounting and notices would take some staff time. Continuing surveillance work also uses resources, but the bill does not say how much. A Congressional Budget Office estimate is listed for the version reported by a Senate committee. Its contents were not available for this analysis, and it may not cover everything in the final bill.",
+   "assumptions": [
+    "Intelligence agencies would pay for continued work from money provided in other laws.",
+    "The memorial extension changes only the deadline, not who pays; the earlier law that may address funding is not shown.",
+    "The review, accounting and notices would be done by existing staff."
+   ],
+   "confidence": "low"
+  },
+  "disagreements": [
+   {
+    "question": "Should the surveillance law be extended without new privacy limits?",
+    "supporters": "A short extension keeps a security tool in place while Congress decides on its future. The firm end date prevents collection from running on past the deadline.",
+    "opponents": "About one more year of collection should come with stronger protections for Americans whose messages are swept in, such as a warrant requirement. The bill adds none."
+   },
+   {
+    "question": "Are the bill's openness requirements useful, or do they come too late?",
+    "supporters": "Tying the extension to release of a court opinion and a fund accounting gives agencies a strong reason to disclose information that could inform later debate.",
+    "opponents": "The public should have been able to read the opinion before Congress acted. The bill also does not limit how much may be blacked out, and its title does not mention surveillance."
+   },
+   {
+    "question": "Does the conditional, backdated start prevent a legal gap or create confusion?",
+    "supporters": "Applying the change as if enacted on June 11, 2026, is meant to keep the law continuous once the conditions are met.",
+    "opponents": "Until the steps are finished, it may be unclear which rules apply. If the 45-day deadline is missed, the extension may never take effect."
+   }
+  ],
+  "corrections": [
+   {
+    "side": "pro",
+    "problem": "The claim that the bill \"would keep\" the surveillance tool available is too certain. The extension depends on several conditions, and the text does not settle what authority exists before they are met."
+   },
+   {
+    "side": "pro",
+    "problem": "The claim that Congress \"would get\" the Judgment Fund accounting is too strong. The bill makes the accounting a condition of the surveillance extension. The only consequence the text shows for missing it is that the extension would not take effect."
+   },
+   {
+    "side": "con",
+    "problem": "The claim that the opinion must be released \"only after\" the extension becomes law overreaches. The bill sets a latest date, 45 days after enactment, and does not bar earlier release. The release must also come before the extension takes effect, not after."
+   }
+  ],
+  "by_priority": [
+   {
+    "priority": "Lower federal cost",
+    "verdict": "little effect",
+    "reason": "The bill provides no new money and makes no direct cuts. The Judgment Fund accounting could help Congress watch spending, but it does not itself save money. The actual cost cannot be determined from the text."
+   },
+   {
+    "priority": "Low-income families",
+    "verdict": "little effect",
+    "reason": "Nothing in the bill changes benefits, taxes or services for low-income families."
+   },
+   {
+    "priority": "Economic growth",
+    "verdict": "little effect",
+    "reason": "The bill deals with a memorial and a surveillance law. Any effect on communications companies or construction work is likely small next to the wider economy."
+   },
+   {
+    "priority": "Safety and security",
+    "verdict": "favors",
+    "reason": "It would extend foreign intelligence authorities that supporters see as important for spotting threats. The benefit depends on the conditions being met, and the text gives no evidence of how well the authorities work."
+   },
+   {
+    "priority": "Privacy and civil liberties",
+    "verdict": "mixed",
+    "reason": "It extends surveillance authority by about a year without new limits on searching or using Americans' messages. It also sets a firm stop to Section 702 collection and requires release of a court opinion before the extension takes effect."
+   },
+   {
+    "priority": "Environment and public health",
+    "verdict": "little effect",
+    "reason": "The bill has no environmental or health provisions. The memorial section only extends the time to use an existing authority."
+   }
+  ],
+  "unknowns": [
+   "What the March 17, 2026, court opinion says, and how much of it would be blacked out when released.",
+   "Whether the required steps will be finished on time, and what happens to the surveillance authorities if they are not.",
+   "What legal authority covers surveillance between June 12, 2026, and the date the extension takes effect.",
+   "What the amended surveillance laws say in full, including current privacy rules, since the bill mainly changes dates.",
+   "What changes to the memorial are allowed, who pays for them and how far along they are. The older official summary describes added commemorative elements or engravings, but it covers an earlier version with a 2032 deadline and does not mention surveillance.",
+   "What the Congressional Budget Office estimate says, and whether it covers the surveillance section.",
+   "Why the Judgment Fund accounting is tied to the surveillance extension, and whether the public will ever see it."
+  ],
+  "confidence": "medium"
+ },
+ "quotes": {
+  "found": 17,
+  "not_found": []
+ },
+ "usage": {
+  "pro": {
+   "model": "claude-opus-5-6",
+   "input": 86,
+   "cache_write": 2850,
+   "cache_read": 0,
+   "output": 2529,
+   "dollars": 0.0652
+  },
+  "con": {
+   "model": "claude-opus-5-6",
+   "input": 100,
+   "cache_write": 0,
+   "cache_read": 2850,
+   "output": 2424,
+   "dollars": 0.0495
+  },
+  "neutral": {
+   "model": "claude-opus-5-6",
+   "input": 2930,
+   "cache_write": 4060,
+   "cache_read": 0,
+   "output": 4321,
+   "dollars": 0.1184
+  }
+ }
+}
