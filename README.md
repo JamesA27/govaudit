@@ -1,6 +1,6 @@
 # govaudit
 
-Where federal money comes from, where it goes, and the records behind it. Neutral by design: every
+Where federal and state money comes from, where it goes, and the records behind it. Neutral by design: every
 number links to its source, estimates are labelled, and gaps are shown.
 
 ## Run it
@@ -21,9 +21,14 @@ npm run build        # static site in out/
 | `evidence.py` | USAspending recipients and awards; Federal Register documents | daily |
 | `wealth.py` | Federal Reserve Distributional Financial Accounts | quarterly |
 | `bills.py` | GovInfo bulk bill status, House Clerk and Senate roll calls, House floor schedule | daily |
+| `states.py` | Census state finances, state tax collections and population, all 50 states | yearly |
+| `california.py` | eBudget: the enacted budget by department and program | yearly |
+| `california_bills.py` | The Legislature's public database, read by range request | daily |
+| `california_vendors.py` | FI$Cal vendor payments | monthly |
 | `check.py` | Fails if totals do not reconcile | every run |
 
 `curated/tax-distribution.json` is transcribed by hand from published tables and needs a yearly update.
+So does `curated/california-tax.json` (Franchise Tax Board). `curated/state-who-pays.json` is ITEP's *Who Pays?*, 7th edition.
 `.github/workflows/update-data.yml` runs everything daily once it is on the default branch; `deploy.yml` publishes to GitHub Pages.
 
 ## Decisions worth knowing
@@ -40,6 +45,11 @@ npm run build        # static site in out/
   Naming and ceremonial bills are folded away by a fixed title rule in `ingest/bills.py`.
 - `CONGRESS_API_KEY` is an optional repository secret. Without it, bill status can be a day or two behind.
 
+- **State surplus or deficit** is Census revenue minus spending without pensions, unemployment insurance,
+  utilities and liquor stores. It is not a state's own budget balance.
+- **California's budget total counts all funds**, so departments that pay each other are counted twice.
+- **Maps avoid red and blue**, which read as parties.
+
 ## Not built yet
 
-Bill analysis (pro, con, neutral), states (most to least populous), accounts and proposals.
+Bill analysis (pro, con, neutral), own records for states other than California (most to least populous), accounts and proposals.

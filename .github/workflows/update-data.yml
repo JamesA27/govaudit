@@ -9,7 +9,7 @@ concurrency: update-data
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,6 +20,10 @@ jobs:
       - run: python3 ingest/bills.py
         env:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }} # optional: without it, status runs a day or two behind
+      - run: python3 ingest/states.py
+      - run: python3 ingest/california.py
+      - run: python3 ingest/california_bills.py
+      - run: python3 ingest/california_vendors.py # 1.4 GB, but only when the state republishes it
       - run: python3 ingest/check.py # a failed check stops the commit, so the site keeps the last good data
       - name: Commit if changed
         run: |

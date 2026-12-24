@@ -2,17 +2,12 @@
 import { useState } from "react";
 import T from "@/curated/tax-distribution.json";
 import { Toggle } from "./Explorer";
+import RateChart, { type Src, type Stop } from "./RateChart";
 import { dollars, money, pct } from "@/lib/format";
 
-type Src = { title: string; url: string };
 export type Wealth = { start: string; end: string; source: Src; groups: { id: string; short: string; label: string; netWorth: number; growth: number; tax: number; rate: number | null }[] };
 type Measure = "all" | "income" | "wealth";
-type Stop = {
-  id: string; short: string; label: string; rate: number; apart?: boolean; est?: boolean;
-  say: string; facts: [string, string][]; parts?: [string, number][]; note?: string; sources: Src[];
-};
 const O = T.ota;
-const range = (id: string, label: string) => (id === "d1" || id === "p999" ? label : `The ${label}`);
 
 function stops(m: Measure, w: Wealth): Stop[] {
   if (m === "wealth") {
@@ -73,12 +68,9 @@ const INTRO: Record<Measure, string> = {
 export default function WhoPays({ wealth }: { wealth: Wealth }) {
   const [m, setM] = useState<Measure>("all");
   const [at, setAt] = useState<Record<Measure, number>>({ all: 5, income: 5, wealth: 2 });
-  const list = stops(m, wealth), i = at[m], s = list[i];
-  const hi = Math.max(...list.map((x) => x.rate)), lo = Math.min(0, ...list.map((x) => x.rate)), span = hi - lo;
-  const y = (v: number) => ((hi - v) / span) * 100;
+  const list = stops(m, wealth), i = at[m];
   const pick = (n: number) => setAt({ ...at, [m]: n });
   const avg = m === "all" ? O.total.rate : m === "income" ? O.total.incomeTaxRate : null;
-  const top = Math.max(...(s.parts ?? []).map(([, v]) => Math.abs(v)), 1);
   const richest = i >= list.length - 1;
   return (
     <section className="block" id="who-pays">
@@ -86,36 +78,7 @@ export default function WhoPays({ wealth }: { wealth: Wealth }) {
         <div><h2>Who pays</h2><p className="sub">{INTRO[m]}</p></div>
         <Toggle<Measure> label="Measure" value={m} onChange={setM} options={[["all", "All taxes ÷ income"], ["income", "Income tax ÷ income"], ["wealth", "Income tax ÷ wealth growth"]]} />
       </div>
-      <div className="rates" style={{ "--n": list.length } as React.CSSProperties}>
-        <div className="plot">
-          {avg !== null && <div className="avg" style={{ top: `${y(avg)}%`, width: `${((list.length - 1) / list.length) * 100}%` }}><span>All families {pct(avg)}</span></div>}
-          <div className="zero" style={{ top: `${y(0)}%` }} />
-          {list.map((x, n) => (
-            <button key={x.id} tabIndex={-1} aria-hidden="true" className={`col${n === i ? " on" : ""}${x.apart ? " apart" : ""}`} onClick={() => pick(n)} title={`${x.label}: ${pct(x.rate)}`}>
-              <i className={x.rate < 0 ? "neg" : ""} style={{ top: `${y(Math.max(0, x.rate))}%`, height: `${(Math.abs(x.rate) / span) * 100}%` }} />
-              {n === i && <b style={x.rate < 0 ? { top: `calc(${y(x.rate)}% + 4px)` } : { bottom: `calc(${100 - y(x.rate)}% + 4px)` }}>{pct(x.rate)}</b>}
-            </button>
-          ))}
-        </div>
-        <input type="range" min={0} max={list.length - 1} step={1} value={i} onChange={(e) => pick(+e.target.value)}
-          aria-label="Income group, lowest to highest" aria-valuetext={`${s.label}: ${pct(s.rate)}`} />
-        <div className="ticks" aria-hidden="true">{list.map((x, n) => <span key={x.id} className={n === i ? "on" : undefined}>{x.short}</span>)}</div>
-      </div>
-      <div className="detail">
-        <div>
-          <p className="say"><b>{range(s.id, s.label)}</b> {s.say}</p>
-          {s.note && <p className="muted">{s.est && <span className="tag">Estimate</span>}{s.note}</p>}
-          <p className="muted">Source: {s.sources.map((x, n) => <span key={x.url}>{n > 0 && "; "}<a href={x.url}>{x.title}</a></span>)}.</p>
-        </div>
-        <div>
-          <dl>{s.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-          {s.parts && (
-            <ul className="parts" aria-label="Rate by type of tax">
-              {s.parts.map(([n, v]) => <li key={n}><span>{n}</span><span className="amt">{pct(v)}</span><i className={v < 0 ? "neg" : ""} style={{ width: `${(Math.abs(v) / top) * 100}%` }} /></li>)}
-            </ul>
-          )}
-        </div>
-      </div>
+      <RateChart list={list} at={i} onPick={pick} avg={avg} avgLabel="All families" />
       <details open={richest || undefined}>
         <summary>Why rates fall for the very richest</summary>
         <ul>

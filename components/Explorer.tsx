@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { hierarchy, treemap, treemapSquarify } from "d3-hierarchy";
 import { useEffect, useRef, useState } from "react";
 import { change, money, pct } from "@/lib/format";
@@ -79,10 +80,11 @@ export default function Explorer({ node, canOpen, onOpen, noun }: {
   );
 }
 
-export function Crumbs({ trail, onGo }: { trail: Node[]; onGo: (depth: number) => void }) {
+export function Crumbs({ trail, onGo, before = [] }: { trail: Node[]; onGo: (depth: number) => void; before?: [label: string, href: string][] }) {
   return (
     <nav aria-label="Breadcrumb" className="crumbs">
       <ol>
+        {before.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}
         {trail.map((n, i) => (
           <li key={i}>{i < trail.length - 1 ? <button onClick={() => onGo(i)}>{n.name}</button> : <span aria-current="location">{n.name}</span>}</li>
         ))}

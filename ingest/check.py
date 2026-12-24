@@ -71,6 +71,43 @@ for vid, yes, no, chamber in used:
     need((pos.count("Yes"), pos.count("No")) == (yes, no), f"{vid}: member votes do not match the total")
     need((300 if chamber == "House" else 80) < len(pos) <= (435 if chamber == "House" else 100), f"{vid}: {len(pos)} members")
 print(f"{len(b['bills'])} bills, {len(used)} roll calls checked")
+st = json.loads((OUT / "states.json").read_text())
+shapes = json.loads((OUT / "states-map.json").read_text())
+who = json.loads((ROOT / "curated/state-who-pays.json").read_text())["states"]
+need(len(st["states"]) == len(shapes) == len(who) == 50, "not 50 states")
+for r in st["states"]:
+    d = json.loads((OUT / "states" / f"{r['code']}.json").read_text())
+    for k in ("spending", "revenue", "taxes"):
+        walk(d[k], f"{r['code']}:{k}")
+        need(abs(d[k]["amount"] - r[k]) < 1000, f"{r['code']}: {k} differs from the map")
+    need(abs(r["taxes"] - r["taxTotalPublished"]) <= 0.001 * r["taxes"], f"{r['code']}: taxes differ from the published total")
+    w = who[r["code"]]
+    for i, t_ in enumerate(w["total"]):
+        need(abs(sum(w[k][i] for k in ("sales", "property", "income", "other")) - t_) < 0.25, f"{r['code']}: tax parts do not sum")
+ca = json.loads((OUT / "states/ca/budget.json").read_text())
+walk(ca["tree"], "california")
+depts = [d for a in ca["tree"]["children"] for d in a.get("children", []) if d.get("org")]
+need(len(depts) > 150, "too few California departments")
+for d in depts:
+    need(d["amount"] < 1e9 or d["prior"] > 0, f"{d['name']}: no prior-year amount")
+    need((OUT / "states/ca/dept" / f"{d['org']}.json").exists(), f"missing California department {d['org']}")
+ftb = json.loads((ROOT / "curated/california-tax.json").read_text())["incomeTax"]
+need(abs(sum(g["tax"] for g in ftb["groups"]) / ftb["totalTax"] - 1) < 0.001, "California income tax groups do not sum")
+cb = json.loads((OUT / "states/ca/bills.json").read_text())
+need(len({r["id"] for r in cb["bills"]}) == len(cb["bills"]) > 0, "duplicate or missing California bills")
+rosters, n = {}, 0
+for r in cb["bills"]:
+    d = json.loads((OUT / "states/ca/bills" / f"{r['id']}.json").read_text())
+    y = d["congress"]
+    people = rosters.setdefault(y, json.loads((OUT / f"states/ca/roster-{y}.json").read_text()))
+    need(r["stage"] not in ("president", "law", "vetoed") or {"house", "senate"} <= {s["step"] for s in d["steps"]}, f"{r['number']}: {r['stage']} without passing both houses")
+    for v in d["votes"]:
+        n += 1
+        c = v["cast"]
+        need((len(c["Y"]), len(c["N"])) == (v["yes"], v["no"]), f"{v['id']}: member votes do not match the total")
+        need(sum(map(len, c.values())) <= (80 if v["chamber"] == "Assembly" else 40), f"{v['id']}: too many members")
+        need(max(map(max, (x for x in c.values() if x)), default=0) < len(people), f"{v['id']}: unknown member")
+print(f"50 states; California: {len(depts)} departments, {len(cb['bills'])} bills, {n} floor votes checked")
 if bad:
     sys.exit("FAILED\n" + "\n".join(bad))
 print("all data checks passed")

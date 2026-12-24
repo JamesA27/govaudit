@@ -174,3 +174,18 @@ input[type="search"], select { font: inherit; color: inherit; background: var(--
 }
 .changed { border: 1px solid var(--axis); border-radius: 8px; padding: 16px 20px; margin-bottom: 20px; max-width: 68ch; }
 .changed p + p { margin-top: 10px; } .changed ul { margin-top: 4px; } .changed li { padding-left: 16px; position: relative; } .changed li::before { content: "–"; position: absolute; left: 0; color: var(--ink2); }
+
+/* States */
+/* Not red and blue: on a US map those read as parties. */
+:root { --mid: #e4e6e9; --low: #c2630a; --high: #0f7f78; } @media (prefers-color-scheme: dark) { :root { --mid: #3a3c3f; --low: #e08a3c; --high: #2fa89f; } }
+.lead.under { margin-top: 8px; }
+.usmap { margin-top: 28px; } .usmap svg { width: 100%; max-width: 900px; display: block; margin: 0 auto; }
+.usmap path { stroke: var(--page); stroke-width: 1.2; cursor: pointer; } .usmap .ring { fill: none; stroke: var(--ink); stroke-width: 2; pointer-events: none; }
+.usmap .readout { text-align: center; min-height: 48px; margin: 8px auto 0; }
+.scale { display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 14px; color: var(--ink2); }
+.scale i { width: 180px; height: 10px; border-radius: 5px; }
+.scale .two { background: linear-gradient(90deg in oklab, var(--low), var(--mid), var(--high)); } .scale .one { background: linear-gradient(90deg in oklab, var(--mid), var(--fill)); }
+.ranks { columns: 3 260px; column-gap: 56px; margin-top: 16px; }
+.ranks li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 6px 0; break-inside: avoid; } .ranks i { height: 4px; border-radius: 2px; grid-column: 1 / -1; margin-top: 3px; }
+.bars small { display: block; font-size: 13px; color: var(--ink2); } .evidence .wide { grid-column: 1 / -1; } .gapped { margin-top: 20px; }
+.crumbs a { display: inline-block; padding: 4px 0; text-underline-offset: 2px; } .scale span { flex: 1; } .scale span:first-child { text-align: right; }
