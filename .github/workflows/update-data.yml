@@ -17,6 +17,9 @@ jobs:
       - run: python3 ingest/treasury.py
       - run: python3 ingest/wealth.py
       - run: python3 ingest/evidence.py
+      - run: python3 ingest/bills.py
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }} # optional: without it, status runs a day or two behind
       - run: python3 ingest/check.py # a failed check stops the commit, so the site keeps the last good data
       - name: Commit if changed
         run: |

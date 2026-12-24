@@ -56,6 +56,21 @@ for path, s in ev["index"].items():
     need((OUT / "evidence" / f"{s}.json").exists(), f"missing evidence file for {path}")
 need(len(set(ev["index"].values())) == len(ev["index"]), "two lines share one evidence file")
 print(f"evidence reachable from the purpose view: {sum(p in paths for p in ev['index'])} of {len(ev['index'])}")
+b = json.loads((OUT / "bills.json").read_text())
+need(len({r["id"] for r in b["bills"]}) == len(b["bills"]), "duplicate bills")
+need(len(b["bills"]) > 100 or b["filed"] < 5000, "suspiciously few bills")
+used = set()
+for r in b["bills"]:
+    d = json.loads((OUT / "bills" / f"{r['id']}.json").read_text())
+    names = {s["step"] for s in d["steps"]}
+    need(r["stage"] not in ("president", "law") or {"house", "senate"} <= names, f"{r['number']}: {r['stage']} without passing both chambers")
+    used |= {(v["id"], v["yes"], v["no"], v["chamber"]) for v in d["votes"]}
+for vid, yes, no, chamber in used:
+    v = json.loads((OUT / "votes" / f"{vid}.json").read_text())
+    pos = [m[3] for m in v["members"]]
+    need((pos.count("Yes"), pos.count("No")) == (yes, no), f"{vid}: member votes do not match the total")
+    need((300 if chamber == "House" else 80) < len(pos) <= (435 if chamber == "House" else 100), f"{vid}: {len(pos)} members")
+print(f"{len(b['bills'])} bills, {len(used)} roll calls checked")
 if bad:
     sys.exit("FAILED\n" + "\n".join(bad))
 print("all data checks passed")

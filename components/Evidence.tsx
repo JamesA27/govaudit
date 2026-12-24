@@ -1,20 +1,10 @@
 "use client";
-import { useEffect, useState } from "react";
 import { day, money, titleCase } from "@/lib/format";
+import { useJson } from "@/lib/useJson";
 import type { Evidence, Node } from "@/lib/types";
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
 export default function EvidencePanel({ node, file }: { node: Node; file?: string }) {
-  const [ev, setEv] = useState<Evidence | null>(null);
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    if (!file) return;
-    let live = true;
-    fetch(`${BASE}/data/evidence/${file}.json`).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((d) => live && setEv(d)).catch(() => live && setFailed(true));
-    return () => { live = false; };
-  }, [file]);
+  const ev = useJson<Evidence>(file && `evidence/${file}.json`), failed = ev === null;
   const max = ev?.recipients?.[0]?.amount ?? 1;
   const at = node.path.split(" > ").map((s) => s.replace(/--.*/, "")), last = at[at.length - 1];
   // "Department of the Navy" alone finds everything; "Procurement Department of the Navy" finds this line.

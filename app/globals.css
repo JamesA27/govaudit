@@ -122,3 +122,55 @@ th, td { padding: 7px 28px 7px 0; border-bottom: 1px solid var(--line); font-var
   th, td { padding-right: 12px; } table { font-size: 14px; } .brackets th:nth-child(2), .brackets td:nth-child(2) { letter-spacing: -.01em; }
 }
 @media (prefers-reduced-motion: no-preference) { .cell, .col i { transition: background-color .12s; } }
+
+/* Bills */
+:root { --rep: #d53b3c; --dem: #2370cd; --ind: #7d8185; }
+@media (prefers-color-scheme: dark) { :root { --rep: #eb6263; --dem: #338ced; --ind: #9c9c9c; } }
+.stages { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 24px; gap: 0 32px; }
+.stages button { padding: 8px 0 12px; font-size: 14px; color: var(--ink2); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.stages b { display: block; font-size: 30px; line-height: 1.15; font-weight: 650; }
+.stages button:hover { color: var(--ink); }
+.stages button[aria-pressed="true"] { color: var(--ink); border-color: var(--fill); }
+input[type="search"], select { font: inherit; color: inherit; background: var(--page); border: 1px solid var(--axis); border-radius: 6px; padding: 8px 10px; min-height: 40px; max-width: 100%; }
+.filters { display: flex; gap: 12px; flex-wrap: wrap; } .filters input { flex: 1 1 260px; }
+.bills { margin-top: 20px; }
+.bills li { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 8px 40px; padding: 16px 0; border-top: 1px solid var(--line); align-items: start; }
+.bills button > span { display: block; } .bills .title { color: var(--link); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.bills button:hover .title { text-decoration: underline; text-underline-offset: 2px; }
+.meta { font-size: 14px; color: var(--ink2); } .bills .text { font-size: 15px; margin-top: 4px; max-width: 74ch; }
+.votebar { font-size: 14px; position: relative; padding-top: 13px; font-variant-numeric: tabular-nums; }
+.votebar::before, .votebar i { content: ""; position: absolute; top: 5px; left: 0; height: 6px; border-radius: 3px; }
+.votebar::before { width: 100%; background: var(--line); } .votebar i { background: var(--fill); }
+.votebar.none { color: var(--ink2); padding-top: 0; } .votebar.none::before { display: none; }
+.more { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+.more button { background: var(--wash); border-radius: 8px; padding: 9px 16px; font-size: 15px; } .more button:hover { background: var(--line); }
+.billtitle { font-size: clamp(26px, 4vw, 38px); font-weight: 650; line-height: 1.18; letter-spacing: -.015em; margin: 8px 0 10px; max-width: 26em; text-wrap: balance; }
+.track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 32px 0 44px; }
+.track li { border-top: 3px solid var(--line); padding: 12px 12px 0 0; position: relative; font-size: 14px; color: var(--ink2); }
+.track li::before { content: ""; position: absolute; top: -8px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--page); border: 3px solid var(--axis); }
+.track .done { border-color: var(--fill); } .track .done::before { background: var(--fill); border-color: var(--fill); }
+.track b { display: block; font-size: 15px; font-weight: 600; } .track .done b { color: var(--ink); } .track span { display: block; }
+.billbody { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px 64px; }
+.billbody h2 { font-size: 21px; } .billbody .gap { margin-top: 32px; } .para { max-width: 68ch; margin-bottom: 10px; }
+.linkish { color: var(--link); text-decoration: underline; text-underline-offset: 2px; padding: 4px 0; }
+.votes { margin-top: 64px; } .votes .plain { margin-bottom: 10px; }
+.find { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 15px; margin: 16px 0; }
+.roll { margin-top: 20px; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin-top: 20px; }
+.sides h3 { font-size: 17px; margin-bottom: 8px; } .sides h3 span { font-weight: 400; color: var(--ink2); }
+.dots { display: flex; flex-wrap: wrap; gap: 3px; } .dots i { width: 14px; height: 14px; border-radius: 3px; }
+.dots i:hover { outline: 2px solid var(--ink); } .dots .dim { opacity: .15; }
+.pR { background: var(--rep); } .pD { background: var(--dem); } .pI, .pL { background: var(--ind); }
+.legend { font-size: 14px; color: var(--ink2); margin-top: 14px; min-height: 24px; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin: 0 4px 0 12px; } .legend i:first-child { margin-left: 0; }
+.legend .hover { margin-left: 28px; color: var(--ink); }
+.found { columns: 3 230px; column-gap: 40px; font-size: 15px; } .found li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; break-inside: avoid; }
+@media (max-width: 860px) { .billbody { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .stages { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; padding-bottom: 8px; } .stages b { font-size: 24px; } .stages button { margin: 0; padding: 6px 0; }
+  .bills li { grid-template-columns: minmax(0, 1fr); } .bills .votebar { max-width: 200px; }
+  .track { grid-template-columns: minmax(0, 1fr); } .track li { border-top: 0; border-left: 3px solid var(--line); padding: 0 0 18px 18px; } .track li::before { top: 4px; left: -8px; }
+  .sides { grid-template-columns: minmax(0, 1fr); } .dots i { width: 12px; height: 12px; } .legend .hover { display: block; margin: 4px 0 0; }
+}
+.changed { border: 1px solid var(--axis); border-radius: 8px; padding: 16px 20px; margin-bottom: 20px; max-width: 68ch; }
+.changed p + p { margin-top: 10px; } .changed ul { margin-top: 4px; } .changed li { padding-left: 16px; position: relative; } .changed li::before { content: "–"; position: absolute; left: 0; color: var(--ink2); }

@@ -11,11 +11,11 @@ export function useQuery() {
     addEventListener("popstate", read);
     return () => removeEventListener("popstate", read);
   }, []);
-  const set = useCallback((next: Record<string, string | undefined>) => {
+  const set = useCallback((next: Record<string, string | undefined>, replace = false) => {
     const p = new URLSearchParams(location.search);
     for (const [k, v] of Object.entries(next)) v ? p.set(k, v) : p.delete(k);
     const s = p.toString().replaceAll("%2F", "/");
-    history.pushState(null, "", s ? `?${s}` : location.pathname);
+    history[replace ? "replaceState" : "pushState"](null, "", s ? `?${s}` : location.pathname);
     setQ(Object.fromEntries(p));
   }, []);
   return [q, set] as const;

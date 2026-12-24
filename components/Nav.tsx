@@ -15,7 +15,7 @@ export default function Nav() {
       <nav aria-label="Section" className="tabs">
         <Link href="/federal/taxes/" aria-current={cur("/federal/taxes")}>Taxes</Link>
         <Link href="/federal/budget/" aria-current={cur("/federal/budget")}>Budget</Link>
-        <span className="soon">Bills <small>soon</small></span>
+        <Link href="/federal/bills/" aria-current={cur("/federal/bills")}>Bills</Link>
       </nav>
     </header>
   );
