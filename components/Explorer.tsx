@@ -1,160 +1,211 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { change, money, pct } from "@/lib/format";
-import { about } from "@/lib/about";
 import type { Node } from "@/lib/types";
 import Trail from "./Trail";
+import { arc, layout, spot, type Slice } from "@/lib/ring";
 
 const SLOTS = 8; // the palette has eight colors; anything past them folds into one gray slice
-const RING = 14; // more pieces than this in the outer ring are too thin to see
-const LIST = 12;
-const WIDE = 0.62; // share of the circle an open slice gets
-const R = 240, HOLE = 134;
+const GROW = 0.02; // share of the circle a pointed-at slice gains on each side
 
-type Item = { node: Node; color: string; ink: string; group?: boolean };
-type Hot = { node: Node; of: number; noun: string };
+type Item = Slice & { color: string; ink: string; group?: boolean };
 const sum = (l: Node[]) => l.reduce((s, k) => s + k.amount, 0);
-const positive = (n: Node) => (n.children ?? []).filter((k) => k.amount > 0).sort((a, b) => b.amount - a.amount);
-/** Small items get the palette again, then a lighter round of it. The big slices fade meanwhile, so no color means two things. */
-const again = (i: number) => (i < SLOTS ? `var(--c${i + 1})` : `color-mix(in oklab, var(--c${(i % SLOTS) + 1}) 50%, var(--page))`);
-/** Steps of one color, strongest first. */
-const tint = (color: string, i: number, n: number) => `color-mix(in oklab, ${color} ${Math.round(100 - (62 * i) / Math.max(n - 1, 1))}%, var(--page))`;
 
-function arc(r0: number, r1: number, a: number, b: number) {
-  const end = Math.min(b, a + 0.99999), p = (r: number, t: number) => `${(r * Math.sin(t * 2 * Math.PI)).toFixed(2)} ${(-r * Math.cos(t * 2 * Math.PI)).toFixed(2)}`, big = end - a > 0.5 ? 1 : 0;
-  return `M${p(r1, a)}A${r1} ${r1} 0 ${big} 1 ${p(r1, end)}L${p(r0, end)}A${r0} ${r0} 0 ${big} 0 ${p(r0, a)}Z`;
+/** The slices of one level: the largest pieces in palette order, then one gray slice for the rest. */
+function slices(node: Node): Item[] {
+  const pos = (node.children ?? []).filter((k) => k.amount > 0).sort((a, b) => b.amount - a.amount);
+  const fold = pos.length > SLOTS, small = fold ? pos.slice(SLOTS - 1) : [], gross = sum(pos);
+  let slot = 0;
+  const items = (fold ? pos.slice(0, SLOTS - 1) : pos).map((k): Item => ({
+    node: k, share: k.amount / gross, ...(k.residual ? { color: "var(--residual)", ink: "#fff" } : { color: `var(--c${++slot})`, ink: `var(--c${slot}t)` }),
+  }));
+  if (fold) items.push({ group: true, share: sum(small) / gross, color: "var(--small)", ink: "var(--smallt)", node: { id: "~small", name: `${small.length} smaller items`, path: `${node.path}/~small`, amount: sum(small), prior: small.reduce((s, k) => s + k.prior, 0), children: small } });
+  return items;
+}
+/** The color a line had in the level above, so it keeps it when it becomes the outer circle. */
+function lookOf(parent: Node, child: Node): { color: string; ink: string } {
+  const items = slices(parent), hit = items.find((x) => x.node.id === child.id);
+  if (hit) return hit;
+  const rest = items.find((x) => x.group);
+  return rest ? lookOf(rest.node, child) : { color: "var(--residual)", ink: "#fff" };
 }
 
-/** Glide between two sets of numbers of the same length. */
-function useGlide(to: number[]) {
-  const [now, setNow] = useState(to);
-  const at = useRef(to), key = to.join();
+/** Glides toward `to`. When the scene changes it starts from `begin()`; `zooming` is true until that first glide ends. */
+function useGlide(to: number[], scene: string, begin: () => number[]) {
+  const [, tick] = useState(0);
+  const at = useRef({ scene, now: to, zooming: false });
+  if (at.current.scene !== scene) at.current = { scene, now: begin(), zooming: true };
+  if (at.current.now.length !== to.length) at.current = { scene, now: to, zooming: false };
   useEffect(() => {
-    const from = at.current, start = performance.now(), ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 420;
+    const from = at.current.now, start = performance.now(), full = at.current.zooming ? 520 : 180;
+    const ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : full;
     let id = 0;
     const step = (t: number) => {
       const x = ms ? Math.min(1, Math.max(0, (t - start) / ms)) : 1, e = 1 - (1 - x) ** 3;
-      at.current = to.map((v, i) => from[i] + (v - from[i]) * e);
-      setNow(at.current);
+      at.current = { scene, now: to.map((v, i) => from[i] + (v - from[i]) * e), zooming: at.current.zooming && x < 1 };
+      tick((n) => n + 1);
       if (x < 1) id = requestAnimationFrame(step);
     };
     id = requestAnimationFrame(step);
     return () => cancelAnimationFrame(id);
-  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
-  return now;
+  }, [scene, to.join()]); // eslint-disable-line react-hooks/exhaustive-deps
+  return at.current;
 }
 
-/** One level as a ring and an accordion that open together. The list is the full table; the ring only shows positive amounts. */
-export default function Explorer({ node, canOpen, onOpen, noun }: {
-  node: Node; canOpen: (n: Node, parent?: Node) => boolean; onOpen: (...path: Node[]) => void; noun: string;
+/** One level as a ring and a table. Opening a slice turns it into the full outer circle, with its own parts inside. The table is complete; the ring only shows positive amounts. */
+export default function Explorer({ trail, canOpen, onOpen, onUp, noun }: {
+  trail: Node[]; canOpen: (n: Node) => boolean; onOpen: (n: Node) => void; onUp: (depth: number) => void; noun: string;
 }) {
-  const [open, setOpen] = useState<string | null>(null);
-  const [last, setLast] = useState<string | null>(null); // stays drawn while its slice closes
-  const [hot, setHot] = useState<Hot | null>(null);
-  const [all, setAll] = useState(false);
-  const { items, gross, neg } = useMemo(() => {
-    const pos = positive(node), fold = pos.length > SLOTS, small = fold ? pos.slice(SLOTS - 1) : [];
-    let slot = 0;
-    const items = (fold ? pos.slice(0, SLOTS - 1) : pos).map((k): Item => (k.residual ? { node: k, color: "var(--residual)", ink: "#fff" } : { node: k, color: `var(--c${++slot})`, ink: `var(--c${slot}t)` }));
-    if (fold) items.push({ group: true, color: "var(--small)", ink: "var(--ink)", node: { id: "~small", name: `${small.length} smaller items`, path: `${node.path}/~small`, amount: sum(small), prior: sum(small.map((k) => ({ ...k, amount: k.prior }))), children: small } });
-    return { items, gross: sum(pos), neg: (node.children ?? []).filter((k) => k.amount <= 0) };
-  }, [node]);
+  const node = trail[trail.length - 1], here = trail.map((n) => n.id).join("/");
+  const [opened, setOpened] = useState<{ at: string; list: Node[] }>({ at: here, list: [] }); // "smaller items" slices opened on this level
+  const groups = opened.at === here ? opened.list : [];
+  const levels = [...trail, ...groups], view = levels[levels.length - 1], scene = levels.map((n) => n.id).join("/");
+  const [hot, setHot] = useState<{ scene: string; node?: Node; band?: number } | null>(null);
+  const [width, setWidth] = useState(560);
+  const pie = useRef<HTMLDivElement>(null), uid = useId();
+  useEffect(() => {
+    const watch = new ResizeObserver(([e]) => setWidth(Math.max(260, Math.round(e.contentRect.width))));
+    watch.observe(pie.current!);
+    return () => watch.disconnect();
+  }, []);
 
-  const share = items.map((x) => x.node.amount / gross);
-  const oi = items.findIndex((x) => x.node.id === open);
-  const wide = oi < 0 ? 0 : Math.max(share[oi], items.length > 1 ? WIDE : 1);
-  const size = share.map((s, i) => (oi < 0 ? s : i === oi ? wide : (s / (1 - share[oi] || 1)) * (1 - wide)));
-  const now = useGlide([...size, oi < 0 ? 0 : 1]), fan = now[items.length];
-  const from = items.map((_, i) => now.slice(0, i).reduce((s, v) => s + v, 0));
-  const edge = R - 74 * fan; // the inner ring shrinks to make room for the outer one
+  const items = useMemo(() => slices(view), [view]);
+  const gross = sum((view.children ?? []).filter((k) => k.amount > 0));
+  const neg = groups.length ? [] : (view.children ?? []).filter((k) => k.amount <= 0);
 
-  const li = items.findIndex((x) => x.node.id === last), shown = fan > 0.01 ? items[li] : undefined;
-  const parts = shown ? positive(shown.node) : [], partsSum = sum(parts);
-  const ring = parts.length > RING ? [...parts.slice(0, RING - 1), null] : parts;
-  const hasKids = (x: Item) => positive(x.node).length > 0 && !x.node.residual;
-  const press = (x: Item) => {
-    if (!hasKids(x)) return canOpen(x.node, node) && onOpen(x.node);
-    const next = open === x.node.id ? null : x.node.id!;
-    setOpen(next); setAll(false); setHot(null);
-    if (next) setLast(next);
+  const bands = levels.slice(1).map((n, i) => ({ node: n, depth: i + 1, ...lookOf(levels[i], n) }));
+  const small = width < 460, font = small ? 12 : 13;
+  const R = Math.min(width / 2 - (small ? 12 : 26), 262);
+  // Parents further up are thin circles; the one you are in is wide enough to carry its name.
+  const rings = bands.map((b, i) => ({ ...b, out: R - i * 13, in: R - i * 13 - (i === bands.length - 1 ? (small ? 21 : 24) : 8) }));
+  const edge = rings.length ? rings[rings.length - 1].in - 5 : R, hole = edge * 0.5;
+  const { rot, labels, top } = useMemo(() => layout(items, { hole, edge, R, width, font }), [items, hole, edge, R, width, font]);
+
+  const on = hot?.scene === scene ? hot : null;
+  const hi = on?.node ? items.findIndex((x) => x.node === on.node || (x.group && x.node.children!.includes(on.node!))) : -1;
+  // A pointed-at slice grows evenly to both sides, so it never slips out from under the pointer.
+  const wide = hi < 0 ? 0 : Math.min(1, items[hi].share + 2 * GROW), k = hi < 0 || items[hi].share >= 1 ? 1 : (1 - wide) / (1 - items[hi].share);
+  const before = items.slice(0, Math.max(hi, 0)).reduce((s, x) => s + x.share, 0);
+  const start = hi < 0 ? rot : rot + before + items[hi].share / 2 - wide / 2 - before * k;
+  const to = [start, ...items.map((x, i) => (i === hi ? wide : x.share * k))];
+
+  const last = useRef<{ levels: Node[]; items: Item[]; now: number[] }>(null);
+  const { now, zooming } = useGlide(to, scene, () => {
+    const p = last.current;
+    if (!p) return to;
+    const down = p.items.findIndex((x) => x.node.id === view.id || (x.group && x.node.children!.some((c) => c.id === view.id)));
+    if (levels.length > p.levels.length && down >= 0) { // open out from the slice that was chosen
+      const a = p.now[0] + p.now.slice(1, down + 1).reduce((s, v) => s + v, 0);
+      return [a - Math.round(a - rot), ...items.map((x) => x.share * p.now[down + 1])];
+    }
+    const child = p.levels[levels.length];
+    const up = child ? items.findIndex((x) => x.node.id === child.id || (x.group && x.node.children!.some((c) => c.id === child.id))) : -1;
+    return up >= 0 ? [rot, ...items.map((_, i) => (i === up ? 1 : 0))] : to; // close back into its slice
+  });
+  useEffect(() => { last.current = { levels, items, now }; });
+  const first = useRef(scene);
+  useEffect(() => {
+    if (first.current === scene) return;
+    first.current = scene;
+    if (pie.current && pie.current.getBoundingClientRect().top < 0) pie.current.scrollIntoView({ block: "start" });
+  }, [scene]);
+
+  const from = items.map((_, i) => now.slice(0, i + 1).reduce((s, v) => s + v, 0));
+  const swept = now.slice(1).reduce((s, v) => s + v, 0);
+  const inside = (n: Node) => n.id === "~small" || canOpen(n);
+  const press = (n: Node) => {
+    if (n.id === "~small") setOpened({ at: here, list: [...groups, n] });
+    else if (canOpen(n)) onOpen(n);
   };
-  const into = (x: Item, k: Node) => (x.group ? canOpen(k, node) && onOpen(k) : canOpen(k, x.node) && onOpen(x.node, k));
-  const mine = (n: Node): Hot => ({ node: n, of: gross, noun });
-  const inner = (x: Item, k: Node): Hot => (x.group ? mine(k) : { node: k, of: partsSum, noun: x.node.name });
-  const tip = hot ?? (oi >= 0 ? mine(items[oi].node) : null);
-  const some = items.some(hasKids);
+  /** A circle leads back up: the one you are in goes up one level, the others go to that level. */
+  const upTo = (depth: number) => (depth === levels.length - 1 ? depth - 1 : depth);
+  const climb = (depth: number) => {
+    const d = upTo(depth);
+    setOpened({ at: here, list: d < trail.length ? [] : groups.slice(0, d - trail.length + 1) });
+    if (d < trail.length - 1) onUp(d);
+  };
 
-  const cols = (k: Node, color?: string, dim = false) => (
-    <>
-      <i className="dot" style={{ background: color ?? "transparent", opacity: dim ? 0.3 : 1 }} />
-      <span className="name">{k.name}{k.residual && <em> no published breakdown</em>}</span>
-      <span className="amt">{money(k.amount)}</span>
-      <span className="chg">{change(k.amount, k.prior) ?? "–"}</span>
-    </>
-  );
-  const over = (h: Hot) => ({ onMouseEnter: () => setHot(h), onMouseLeave: () => setHot(null) });
-  const lit = (n: Node) => (hot?.node === n ? " hot" : "");
+  // A mouse points, then clicks. A finger has no hover: the first tap or a sideways drag points, and a second tap opens.
+  const touch = useRef({ is: false, moved: false });
+  const point = (e: React.PointerEvent) => {
+    const el = (e.pointerType === "mouse" ? (e.target as Element) : document.elementFromPoint(e.clientX, e.clientY))?.closest<SVGElement>("[data-s],[data-b]");
+    if (!el || !pie.current?.contains(el)) return e.pointerType === "mouse" ? setHot(null) : undefined;
+    const n = el.dataset.s ? items[+el.dataset.s]?.node : undefined, band = el.dataset.b ? +el.dataset.b : undefined;
+    if (on && on.node === n && on.band === band) return;
+    touch.current.moved = true;
+    setHot({ scene, node: n, band });
+  };
+  const click = (go: () => void) => () => { if (!touch.current.is || !touch.current.moved) go(); };
 
-  const shade = (x: Item, i: number, n: number) => (x.group ? (i === RING - 1 && parts.length > RING ? "var(--small)" : again(i)) : tint(x.color, i, n));
-  const faded = items[oi]?.group;
+  const tip = on?.node ?? (on?.band ? levels[on.band] : null);
+  const hub = tip ? tip.name : groups.length ? view.name : neg.length ? "Before subtractions" : trail.length > 1 ? "" : "Total";
+  const count = items.length + (items.at(-1)?.group ? items.at(-1)!.node.children!.length - 1 : 0);
 
-  let at = li >= 0 ? from[li] : 0;
+  const row = (n: Node) => {
+    const i = items.findIndex((x) => x.node === n), color = i >= 0 ? items[i].color : n.amount > 0 ? "var(--small)" : "transparent", act = inside(n);
+    const cells = (
+      <>
+        <i className="dot" style={{ background: color }} />
+        <span className="name">{n.name}{n.residual && <em> no published breakdown</em>}</span>
+        <span className="amt">{money(n.amount)}</span>
+        <span className="chg">{change(n.amount, n.prior) ?? "–"}</span>
+        {act ? <svg className="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg> : <i />}
+      </>
+    );
+    const over = n.amount > 0 ? { onMouseEnter: () => setHot({ scene, node: n }), onMouseLeave: () => setHot(null) } : {};
+    return <li key={n.id} className={on?.node === n ? "hot" : undefined}>{act ? <button className="row" onClick={() => press(n)} {...over}>{cells}</button> : <div className="row" {...over}>{cells}</div>}</li>;
+  };
+
   return (
     <div className="explorer">
-      <div className="pie">
-        <svg viewBox="-242 -242 484 484" aria-hidden="true">
-          {items.map((x, i) => {
-            const a = from[i], b = a + now[i], mid = (a + b) / 2, r = (HOLE + edge) / 2, act = hasKids(x) || canOpen(x.node, node);
+      <div className="pie" ref={pie}>
+        <svg viewBox={`${-width / 2} ${top} ${width} ${R + 12 - top}`} aria-hidden="true" className={zooming ? "zooming" : undefined}
+          onPointerDown={(e) => { touch.current = { is: e.pointerType !== "mouse", moved: false }; point(e); }} onPointerMove={point}
+          onPointerLeave={(e) => e.pointerType === "mouse" && setHot(null)}>
+          {rings.map((b, i) => {
+            const inner = i === rings.length - 1, r = (b.out + b.in) / 2 + font * 0.35;
+            const text = `${b.node.name} ${money(b.node.amount)}`, room = Math.floor((Math.PI * r * 0.92) / (font * 0.56));
             return (
-              <g key={x.node.id} className={`slice${act ? " act" : ""}${lit(x.node)}`} {...over(mine(x.node))} onClick={() => press(x)}>
-                <path d={arc(HOLE, edge, a, b)} style={{ fill: x.color, opacity: faded && !x.group ? 1 - 0.7 * fan : 1 }} />
-                {b - a > 0.055 && <text x={r * Math.sin(mid * 2 * Math.PI)} y={-r * Math.cos(mid * 2 * Math.PI)} style={{ fill: x.ink, opacity: Math.max(0, 1 - 3 * fan) }}>{pct(share[i] * 100, 0)}</text>}
+              <g key={b.depth} data-b={b.depth} className={`slice act${on?.band === b.depth ? " hot" : ""}`} onClick={click(() => climb(b.depth))}>
+                <path d={arc(b.in, b.out, inner ? now[0] : 0, inner ? now[0] + swept : 1)} style={{ fill: b.color }} />
+                {inner && <><path id={`${uid}b`} d={`M${-r} 0A${r} ${r} 0 0 0 ${r} 0`} style={{ fill: "none", stroke: "none" }} />
+                  <text className="on" style={{ fill: b.ink, fontSize: font }}><textPath href={`#${uid}b`} startOffset="50%">{text.length > room ? `${text.slice(0, room - 1)}…` : text}</textPath></text></>}
               </g>
             );
           })}
-          {shown && ring.map((k, i) => {
-            const amount = k ? k.amount : sum(parts.slice(RING - 1)), a = at, b = (at += (amount / partsSum) * now[li]);
-            const act = k ? canOpen(k, shown.group ? node : shown.node) : true;
-            return <path key={k?.id ?? "rest"} className={`slice${act ? " act" : ""}${k ? lit(k) : ""}`} d={arc(edge + 5, edge + 5 + 69 * fan, a, b)} style={{ fill: shade(shown, i, ring.length), opacity: fan }}
-              {...(k ? over(inner(shown, k)) : {})} onClick={() => (k ? into(shown, k) : shown.group ? setAll(true) : onOpen(shown.node))} />;
+          {items.map((x, i) => {
+            const a = from[i], b = a + now[i + 1], big = i === hi && !zooming;
+            return <path key={x.node.id} data-s={i} className={`slice${inside(x.node) ? " act" : ""}${big ? " hot" : ""}`} style={{ fill: x.color }} onClick={click(() => press(x.node))}
+              d={arc(hole - (big ? 5 : 0), edge + (big ? (rings.length ? 3 : 9) : 0), a, b)} />;
           })}
-        </svg>
-        <div className="hub">
-          <b>{tip ? tip.node.name : neg.length ? "Before subtractions" : "Total"}</b>
-          <strong>{money(tip ? tip.node.amount : gross)}</strong>
-          <span>{tip ? `${pct((tip.node.amount / tip.of) * 100)} of ${tip.noun}` : `${items.length + (items.at(-1)?.group ? items.at(-1)!.node.children!.length - 1 : 0)} items`}</span>
-        </div>
-        <p className="readout">{oi >= 0 && share[oi] < WIDE ? "The open slice is enlarged so you can see inside it. Its true share is in the center." : some ? "Select a slice to open it up." : items.some((x) => canOpen(x.node, node)) ? "Select a slice for its details." : ""}</p>
-      </div>
-      <div className="list">
-        <div className="head" aria-hidden="true"><i /><span>Largest first</span><span>Amount</span><span>vs. year before</span><i /></div>
-        <ul>
-          {items.map((x) => {
-            const k = x.node, isOpen = open === k.id, kids = isOpen ? (x.group ? k.children! : [...(k.children ?? [])].sort((a, b) => b.amount - a.amount)) : [], cut = x.group && all ? kids.length : LIST;
-            const expand = hasKids(x), text = about(k.name), n = Math.min(parts.length, RING);
+          {labels.map((l, i) => {
+            if (!l) return null;
+            const mid = from[i] + now[i + 1] / 2, x = items[i], cls = i === hi ? " hot" : "";
+            if (l.in) {
+              const [cx, cy] = spot(l.r, mid + l.off);
+              return <text key={x.node.id} className={`on${cls}`} style={{ fill: x.ink, fontSize: l.font }}>{l.lines.map((t, n) => <tspan key={n} x={cx} y={cy + (n - (l.lines.length - 1) / 2) * l.font * 1.2} className={l.pct && n === l.lines.length - 1 ? "pc" : undefined}>{t}</tspan>)}</text>;
+            }
+            const [sx, sy] = spot(edge + 1, mid), line = `M${sx} ${sy}L${l.x} ${l.y + 4}V${l.y - (l.lines.length - 1) * font * 1.2 - font * 0.8}`;
             return (
-              <li key={k.id} className={(isOpen ? "open" : "") + lit(k)}>
-                {expand || canOpen(k, node)
-                  ? <button className="row" aria-expanded={expand ? isOpen : undefined} onClick={() => press(x)} {...over(mine(k))}>{cols(k, x.color, faded && !x.group)}<svg className={`chev${expand ? " down" : ""}`} viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg></button>
-                  : <div className="row" {...over(mine(k))}>{cols(k, x.color)}<i /></div>}
-                {isOpen && (
-                  <div className="inside">
-                    {text && <p>{text}</p>}
-                    <ul>
-                      {kids.slice(0, cut).map((c) => {
-                        const pi = parts.indexOf(c), color = pi < 0 ? undefined : shade(x, Math.min(pi, n - 1), n), can = canOpen(c, x.group ? node : k);
-                        return <li key={c.id} className={lit(c)}>{can ? <button className="row" onClick={() => into(x, c)} {...over(inner(x, c))}>{cols(c, color)}<svg className="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg></button> : <div className="row" {...over(inner(x, c))}>{cols(c, color)}<i /></div>}</li>;
-                      })}
-                    </ul>
-                    {x.group ? kids.length > cut && <button className="full" onClick={() => setAll(true)}>Show {kids.length - cut} more</button>
-                      : <button className="full" onClick={() => onOpen(k)}>{kids.length > cut ? `See all ${kids.length} in ${k.name}` : `Go to ${k.name}`}</button>}
-                  </div>
-                )}
-              </li>
+              <g key={x.node.id} className={`flag${cls}`} data-s={i} onClick={click(() => press(x.node))}>
+                <path d={line} className="halo" /><path d={line} />
+                <text style={{ fontSize: font }} textAnchor={l.x < 0 ? "end" : "start"}>{l.lines.map((t, n) => <tspan key={n} x={l.x + (l.x < 0 ? -5 : 5)} y={l.y - (l.lines.length - 1 - n) * font * 1.2}>{t}</tspan>)}</text>
+              </g>
             );
           })}
-        </ul>
-        {neg.length > 0 && <><h3>Subtracted from the total</h3><ul>{neg.map((k) => <li key={k.id}>{canOpen(k, node) ? <button className="row" onClick={() => onOpen(k)}>{cols(k)}<svg className="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg></button> : <div className="row">{cols(k)}<i /></div>}</li>)}</ul></>}
+        </svg>
+        <div className="hub" style={{ width: hole * 1.72, height: hole * 1.72, bottom: R + 12 - hole * 0.86 }}>
+          {hub && <b>{hub}</b>}
+          <strong style={{ fontSize: Math.min(36, hole * 0.33) }}>{money(tip ? tip.amount : gross)}</strong>
+          <span>{on?.band ? `Back to ${levels[upTo(on.band)].name}` : on?.node ? <>{pct((on.node.amount / gross) * 100)}<i> of {groups.length ? "these" : noun}</i></> : `${count} items`}</span>
+        </div>
+      </div>
+      <p className="readout"><span className="mouse">Point at a slice to enlarge it.{items.some((x) => inside(x.node)) && " Click to open it."}</span><span className="finger">Tap a slice to enlarge it.{items.some((x) => inside(x.node)) && " Tap it again to open it."}</span>{bands.length > 0 && " The outer circle takes you back."}</p>
+      <div className="list">
+        {groups.length > 0 && <button className="full" onClick={() => climb(levels.length - 1)}>Back to {levels[levels.length - 2].name}</button>}
+        <div className="head" aria-hidden="true"><i /><span>Largest first</span><span>Amount</span><span>vs. year before</span><i /></div>
+        <ul>{(groups.length ? view.children! : items.map((x) => x.node)).map(row)}</ul>
+        {neg.length > 0 && <><h3>Subtracted from the total</h3><ul>{neg.map(row)}</ul></>}
       </div>
     </div>
   );

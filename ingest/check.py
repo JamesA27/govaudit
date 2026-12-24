@@ -41,6 +41,9 @@ for part, whole in (("incomeShare", "income"), ("taxShare", "tax")):
         need(abs(g[whole] / o["total"][whole] * 100 - g[part]) < 0.11, f"{g['label']}: {part} does not match")
 need(abs(sum(t["top400"]["parts"]) - t["top400"]["rate"]) < 0.25, "top 400 parts do not sum")
 
+for g in json.loads((OUT / "wealth.json").read_text())["groups"]:
+    need(abs(sum(g["parts"]) - g["tax"]) < max(3, 0.01 * abs(g["tax"])), f"{g['label']}: tax parts do not sum to all federal taxes")
+
 ev = json.loads((OUT / "evidence.json").read_text())
 paths = set()
 

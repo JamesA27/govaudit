@@ -37,6 +37,7 @@ So does `curated/california-tax.json` (Franchise Tax Board). `curated/state-who-
   $7.4T of outlays in fiscal 2026), so they are used only for recipients and awards, never for totals.
 - **Purpose view.** Treasury publishes one total per budget function. `ingest/crosswalk.py` assigns its
   program lines to functions; the remainder is displayed as "Not itemized".
+- **Payroll tax always counts both halves**, worker and employer, following Treasury's distribution tables.
 - **Tax ÷ wealth growth is our estimate**, not a published statistic. See `ingest/wealth.py`.
 - **The top-400 and richest-25 figures come from separate studies** with different definitions, and are
   set apart in the chart.

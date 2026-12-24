@@ -6,6 +6,6 @@ import type { Period } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Federal budget" };
 export default function Page() {
-  const periods = (data.periods as Period[]).map(({ revenue, ...p }) => ({ ...p, revenue: revenue.amount }));
+  const periods = (data.periods as Period[]).map(({ revenue, ...p }) => ({ ...p, revenue: { amount: revenue.amount, prior: revenue.prior } }));
   return <Budget periods={periods} evidence={evidence.index as Record<string, string>} evidenceUpdated={evidence.updated} />;
 }

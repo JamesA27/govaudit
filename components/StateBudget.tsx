@@ -1,6 +1,7 @@
 "use client";
 import Explorer, { Crumbs, Toggle } from "./Explorer";
 import DeptPanel from "./DeptPanel";
+import Balance from "./Balance";
 import { about } from "@/lib/about";
 import { change, day, dollars, money, pct } from "@/lib/format";
 import { DEEP, STATES } from "@/lib/places";
@@ -9,6 +10,17 @@ import { idsOf, trailOf, useQuery } from "@/lib/usePath";
 import type { CaBudget, StateFile } from "@/lib/types";
 
 const place = (n: number) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th")}`;
+
+/** Census figures, the only ones that count every state the same way. */
+export function StateBalance({ state, small }: { state: StateFile; small?: boolean }) {
+  const s = STATES.states.find((x) => x.code === state.code)!, at = `/states/${state.code}`;
+  return (
+    <Balance small={small} took={{ amount: s.revenue, prior: s.revenuePrior }} spent={{ amount: s.spending, prior: s.spendingPrior }} when={`${state.name}, fiscal ${state.fiscalYear}`}
+      links={{ took: `${at}/taxes/?view=all`, spent: `${at}/budget/${DEEP.includes(state.code) ? "?view=compare" : ""}` }}>
+      Money in includes federal aid and fees, not only taxes. These are Census figures without pensions, so the state’s own budget may show a different balance.
+    </Balance>
+  );
+}
 
 export default function StateBudget({ state }: { state: StateFile }) {
   const [q, set] = useQuery();
@@ -25,7 +37,7 @@ export default function StateBudget({ state }: { state: StateFile }) {
   const tree = { ...(view === "own" ? own!.tree : state.spending), name: state.name };
   const trail = trailOf(tree, q.at), node = trail[trail.length - 1], c = change(node.amount, node.prior), top = trail.length === 1;
   const rank = [...STATES.states].sort((a, b) => b.spending / b.people - a.spending / a.people).findIndex((s) => s.code === state.code) + 1;
-  const gap = row.revenue - row.spending, gf = own?.general.at(-1);
+  const [was, gf] = own?.general.slice(-2) ?? [];
   const dept = view === "own" ? trail.find((n) => n.org) : undefined;
   return (
     <>
@@ -36,14 +48,18 @@ export default function StateBudget({ state }: { state: StateFile }) {
           <p className="hero">{money(node.amount, "long")}</p>
           <p className="sub">
             {top && view === "own" && <>Planned for {own!.year}{own!.signed && `, signed ${day(own!.signed)}`}. {money(own!.stateFunds, "long")} of it is state money. The rest is mostly federal aid, university income and pension funds.</>}
-            {top && view === "compare" && <>Spent in fiscal {state.fiscalYear}, or {dollars(row.spending / row.people)} per resident, {place(rank)} highest of 50 states. {state.name} {gap >= 0 ? "took in" : "spent"} {money(Math.abs(gap), "long")} more than it {gap >= 0 ? "spent" : "took in"}.</>}
+            {top && view === "compare" && <>Spent in fiscal {state.fiscalYear}, or {dollars(row.spending / row.people)} per resident, {place(rank)} highest of 50 states.</>}
             {!top && <>{node.amount > 0 && <>{pct((node.amount / tree.amount) * 100)} of {view === "own" ? "the budget" : "state spending"}. </>}{c && <>{c} from the year before. </>}{about(node.name)}</>}
           </p>
-          {top && view === "own" && gf && gf.spending > gf.revenue && <p className="sub">The General Fund, which taxes pay for, plans to spend {money(gf.spending - gf.revenue, "long")} more than it takes in this year. Money carried over from earlier years covers the gap.</p>}
         </div>
         {toggle}
       </div>
-      {node.children && <Explorer key={node.path + view} node={node} noun={top ? "spending" : node.name} canOpen={(n, parent) => !n.residual && (!!n.children || !!n.org || !!dept || !!parent?.org)} onOpen={(...k) => set({ at: idsOf([...trail, ...k]) })} />}
+      {view === "own" && gf && was
+        ? <Balance planned small={!top} took={{ amount: gf.revenue, prior: was.revenue }} spent={{ amount: gf.spending, prior: was.spending }} when={`${state.name}’s General Fund, ${gf.year}`}>
+            This covers only the General Fund, which taxes pay for, not the whole budget.{gf.spending > gf.revenue && " Money carried over from earlier years covers the gap."}
+          </Balance>
+        : <StateBalance state={state} small={!top} />}
+      {node.children && <Explorer key={view} trail={trail} noun={top ? "spending" : node.name} canOpen={(n) => !n.residual && (!!n.children || !!n.org || !!dept)} onOpen={(k) => set({ at: idsOf([...trail, k]) })} onUp={(d) => set({ at: idsOf(trail.slice(0, d + 1)) || undefined })} />}
       {dept && <DeptPanel key={dept.org + node.path} dept={dept} program={node === dept ? undefined : node} />}
       <p className="source">
         {view === "own"

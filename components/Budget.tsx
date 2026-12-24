@@ -1,12 +1,13 @@
 "use client";
 import Explorer, { Crumbs, Toggle } from "./Explorer";
 import EvidencePanel from "./Evidence";
+import Balance from "./Balance";
 import { about } from "@/lib/about";
 import { change, day, money, pct } from "@/lib/format";
 import { idsOf, trailOf, useQuery } from "@/lib/usePath";
 import type { Node, Period } from "@/lib/types";
 
-type P = Omit<Period, "revenue"> & { revenue: number };
+type P = Omit<Period, "revenue"> & { revenue: { amount: number; prior: number } };
 const months = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 
 export default function Budget({ periods, evidence, evidenceUpdated }: { periods: P[]; evidence: Record<string, string>; evidenceUpdated: string }) {
@@ -17,7 +18,7 @@ export default function Budget({ periods, evidence, evidenceUpdated }: { periods
   const node = trail[trail.length - 1], root = trail[0];
   const ytd = period.label !== "Full year";
   const canOpen = (n: Node) => !n.residual;
-  const gap = root.amount - period.revenue;
+  const fy = period === periods[0] ? "" : `?fy=${period.fiscalYear}`;
   const c = change(node.amount, node.prior);
   return (
     <>
@@ -28,7 +29,7 @@ export default function Budget({ periods, evidence, evidenceUpdated }: { periods
           <p className="hero">{money(node.amount, "long")}</p>
           <p className="sub">
             {trail.length === 1
-              ? <>Spent {ytd ? <>from October {period.fiscalYear - 1} through {months(period.asOf)}</> : <>in fiscal {period.fiscalYear}</>}. That is {money(gap, "long")} more than the government took in.</>
+              ? <>Spent {ytd ? <>from October {period.fiscalYear - 1} through {months(period.asOf)}</> : <>in fiscal {period.fiscalYear}</>}.</>
               : <>{node.amount > 0 && <>{pct((node.amount / root.amount) * 100)} of all spending. </>}{c && <>{c} from the {ytd ? "same months a year" : "year"} before. </>}{about(node.name)}</>}
           </p>
         </div>
@@ -40,7 +41,11 @@ export default function Budget({ periods, evidence, evidenceUpdated }: { periods
           )}
         </div>
       </div>
-      {node.children && <Explorer key={node.path + by} node={node} noun={trail.length === 1 ? "spending" : node.name} canOpen={canOpen} onOpen={(...k) => set({ at: idsOf([...trail, ...k]) })} />}
+      <Balance took={period.revenue} spent={root} small={trail.length > 1} links={{ took: `/federal/taxes/${fy}`, spent: `/federal/budget/${fy}` }}
+        when={ytd ? `Federal government, fiscal ${period.fiscalYear} through ${months(period.asOf)}` : `Federal government, fiscal ${period.fiscalYear}`} before={ytd ? "in the same months a year before" : undefined}>
+        {!ytd && "The Treasury borrows to cover a deficit, which adds to the national debt."}
+      </Balance>
+      {node.children && <Explorer key={by} trail={trail} noun={trail.length === 1 ? "spending" : node.name} canOpen={canOpen} onOpen={(k) => set({ at: idsOf([...trail, k]) })} onUp={(d) => set({ at: idsOf(trail.slice(0, d + 1)) || undefined })} />}
       {trail.length > 1 && (!node.children || evidence[node.path]) && <EvidencePanel key={node.path} node={node} file={evidence[node.path]} />}
       <footer className="source">
         <p>
