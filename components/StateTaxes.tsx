@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Explorer, { Crumbs, Toggle } from "./Explorer";
+import { StateBalance } from "./StateBudget";
 import RateChart, { type Stop } from "./RateChart";
 import Brackets, { type Law } from "./Brackets";
 import who from "@/curated/state-who-pays.json";
@@ -19,7 +20,7 @@ function allTaxes(code: string): Stop[] {
     id: String(i), short: g.replace("Poorest", "Low"), label: g.replace("Poorest", "poorest").replace(/^(Second|Middle|Fourth|Next|Top)/, (m) => m.toLowerCase()), rate: t.total[i],
     say: `paid ${pct(t.total[i])} of its income in state and local taxes.`,
     facts: [["Family income", t.ranges[i].replace("-", " to ")], ["Average income", dollars(t.avg[i])]],
-    parts: [["Sales and excise tax", t.sales[i]], ["Property tax", t.property[i]], ["Income tax", t.income[i]], ["Other taxes", t.other[i]]],
+    parts: [["Sales and excise tax", t.sales[i], "var(--c2)"], ["Property tax", t.property[i], "var(--c1)"], ["Income tax", t.income[i], "var(--c3)"], ["Other taxes", t.other[i], "var(--c4)"]],
     note: `An estimate from a computer model, not tax returns. ${who.note} Renters are counted as paying part of their landlord’s property tax. ITEP favors progressive taxes, and some economists dispute its method.`,
     sources: [{ title: who.source.title, url: t.url }],
   }));
@@ -86,10 +87,11 @@ export default function StateTaxes({ state }: { state: StateFile }) {
         </div>
         <div className="controls"><Toggle label="Show" value={all ? "all" : "tax"} options={[["tax", `Taxes, ${state.taxYear}`], ["all", `All revenue, ${state.fiscalYear}`]]} onChange={(v) => set({ view: v === "all" ? v : undefined, at: undefined })} /></div>
       </div>
-      <Explorer key={node.path + all} node={node} noun={top ? (all ? "revenue" : "taxes") : node.name} canOpen={(n) => !!n.children} onOpen={(...k) => set({ at: idsOf([...trail, ...k]) })} />
+      <StateBalance state={state} small={!top} />
+      <Explorer key={String(all)} trail={trail} noun={top ? (all ? "revenue" : "taxes") : node.name} canOpen={(n) => !!n.children} onOpen={(k) => set({ at: idsOf([...trail, k]) })} onUp={(d) => set({ at: idsOf(trail.slice(0, d + 1)) || undefined })} />
       <p className="source">From the Census Bureau’s {all ? <a href="https://www.census.gov/programs-surveys/gov-finances.html">survey of state government finances</a> : <a href="https://www.census.gov/programs-surveys/stc.html">survey of state tax collections</a>}.</p>
       <StateWhoPays state={state} />
-      {state.code === "ca" && <Brackets law={ca.law as Law} title="What California’s brackets charge" sub="Each rate applies only to the slice of income inside its bracket. This is 2026 state law for wages, before credits. Federal tax comes on top." />}
+      {state.code === "ca" && <Brackets law={ca.law as Law} title="What California takes from a paycheck" sub="State income tax plus disability insurance, the state payroll tax taken from pay. This is 2026 state law for wages, before credits. Federal tax comes on top." />}
     </>
   );
 }

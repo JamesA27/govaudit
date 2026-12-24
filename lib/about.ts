@@ -34,7 +34,7 @@ const ABOUT: Record<string, string> = {
   "Disaster relief (FEMA)": "Help for people and governments after declared disasters, plus flood insurance.",
   "Agencies' payments into employee retirement": "Agencies pay into staff pension funds. One pocket pays another, so it is subtracted here to avoid counting it twice.",
   "Individual Income Taxes": "Income tax withheld from pay and paid by filers, after refunds.",
-  "Payroll Taxes": "Taxes on wages that fund Social Security, Medicare and unemployment insurance. Workers and employers each pay part.",
+  "Payroll Taxes": "Taxes on wages that fund Social Security, Medicare and unemployment insurance. This counts both the part taken from paychecks and the part employers pay.",
   "Corporate Income Taxes": "Tax on company profits, at a flat 21% federal rate.",
   "Tariffs": "Taxes on imported goods, paid by the importer.",
   "Excise Taxes": "Taxes on specific products such as fuel, air tickets, alcohol and tobacco.",

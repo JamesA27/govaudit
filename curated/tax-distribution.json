@@ -20,10 +20,6 @@
     ],
     "partNames": ["Individual income tax", "Payroll taxes", "Corporate income tax", "Excise taxes and tariffs", "Estate and gift taxes"]
   },
-  "incomeTaxByWealthGroup": {
-    "_note": "Individual income tax and family income by the income groups the Federal Reserve uses, summed from the same Treasury table.",
-    "pct00to20": -72.0, "pct20to40": -70.5, "pct40to60": 54.8, "pct60to80": 257.1, "pct80to99": 1121.4, "pct99to100": 1029.9
-  },
   "top400": {
     "source": {"title": "Balkir, Saez, Yagan and Zucman, How Much Tax Do US Billionaires Pay? (NBER 34170), Table 2, 2018–20", "url": "https://www.nber.org/papers/w34170"},
     "rate": 23.8, "everyone": 30.2, "avgIncome": 452300000,
@@ -43,6 +39,17 @@
     "source": {"title": "IRS, tax year 2026 inflation adjustments", "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"},
     "rates": [10, 12, 22, 24, 32, 35, 37],
     "single": {"deduction": 16100, "starts": [0, 12400, 50400, 105700, 201775, 256225, 640600]},
-    "joint": {"deduction": 32200, "starts": [0, 24800, 100800, 211400, 403550, 512450, 768700]}
+    "joint": {"deduction": 32200, "starts": [0, 24800, 100800, 211400, 403550, 512450, 768700]},
+    "payroll": {
+      "source": {"title": "IRS, Publication 15 for 2026", "url": "https://www.irs.gov/pub/irs-prior/p15--2026.pdf"},
+      "lines": [
+        {"by": "you", "label": "Social Security", "rate": 6.2, "upTo": 184500},
+        {"by": "you", "label": "Medicare", "rate": 1.45},
+        {"by": "you", "label": "Extra Medicare tax", "rate": 0.9, "over": {"single": 200000, "joint": 250000}},
+        {"by": "employer", "label": "Social Security", "rate": 6.2, "upTo": 184500},
+        {"by": "employer", "label": "Medicare", "rate": 1.45}
+      ],
+      "note": "Payroll tax applies to wages only. Investment income owes none of it, though at high incomes a separate 3.8% tax can apply. Joint filers are treated as one earner. Unemployment tax, which employers pay on the first $7,000 of wages, is left out."
+    }
   }
 }
