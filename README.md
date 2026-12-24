@@ -23,7 +23,7 @@ npm run build        # static site in out/
 | `check.py` | Fails if totals do not reconcile | every run |
 
 `curated/tax-distribution.json` is transcribed by hand from published tables and needs a yearly update.
-`.github/workflows/update-data.yml` runs everything daily once it is on the default branch.
+`.github/workflows/update-data.yml` runs everything daily once it is on the default branch; `deploy.yml` publishes to GitHub Pages.
 
 ## Decisions worth knowing
 
