@@ -13,7 +13,7 @@ on:
         default: trial
 permissions:
   contents: write
-concurrency: update-data
+concurrency: analyze-bills
 jobs:
   analyze:
     runs-on: ubuntu-latest
@@ -27,16 +27,19 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - run: pip install -q anthropic==2.25.0
-      - run: |
+      - timeout-minutes: 20
+        run: |
           [[ "$FOLDER" =~ ^[a-z0-9-]+$ ]] || exit 1
           python3 ingest/analyze.py "analysis/$FOLDER" "$MAX" $BILLS
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      - name: Commit
+      - name: Commit # even after a failure, so steps already paid for are kept
+        if: always()
         run: |
           git add analysis
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Bill analysis: $FOLDER"
+          git pull -q --rebase
           git push

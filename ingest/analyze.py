@@ -96,20 +96,23 @@ def flat(s):
 class Meter:
     """Lets a call start only if its worst case fits under the cap. Waits while other calls still hold money."""
     def __init__(self, cap):
-        self.cap, self.spent, self.held, self.free = cap, 0.0, 0.0, threading.Condition()
+        self.cap, self.spent, self.held, self.calls, self.free = cap, 0.0, 0.0, 0, threading.Condition()
 
     def hold(self, worst):
         with self.free:
-            self.free.wait_for(lambda: self.spent + self.held + worst <= self.cap or not self.held)
+            self.free.wait_for(lambda: self.spent + self.held + worst <= self.cap or not self.calls)  # count calls: the held sum never returns to exactly zero
             if self.spent + worst > self.cap:
                 raise RuntimeError(f"stopped: this call could pass the ${self.cap:.2f} cap (${self.spent:.2f} spent)")
             self.held += worst
+            self.calls += 1
 
     def settle(self, worst, cost):
         with self.free:
             self.held -= worst
+            self.calls -= 1
             self.spent += cost
             self.free.notify_all()
+            print(f"${self.spent:.2f} spent, {self.calls} calls running", flush=True)
 
 
 def call(client, meter, model, system, messages, extra_tokens=0, **more):
@@ -179,7 +182,15 @@ def long_date(iso):
     return f"{d:%B} {d.day}, {d.year}"
 
 
-def analyze(client, meter, bill):
+def saved(path, make):
+    """Runs a paid step once: its result is on disk before the next step starts, so a broken run can pick up here."""
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(make(), ensure_ascii=False))
+    return json.loads(path.read_text())
+
+
+def analyze(client, meter, bill, steps):
     d = json.loads((OUT / "bills" / f"{bill}.json").read_text())
     text, url = bill_text(bill)
     facts = [f"Bill: {d['number']}, {d['title']}", "Official record:"] + [f"- {long_date(when)}: {what}" for when, what in ((x["date"], x["text"]) for x in d["steps"])]
@@ -188,17 +199,21 @@ def analyze(client, meter, bill):
     if d["summary"]:
         facts.append(f"Official summary of the version \"{d['summary']['of']}\"" + (", which is OUT OF DATE" if d["outdated"] else "") + ": " + " ".join(d["summary"]["text"])[:4000])
     use = {}
-    sources, notes, use["research"] = research(client, meter, facts, text)
+    sources, notes, use["research"] = saved(steps / f"{bill}-research.json", lambda: research(client, meter, facts, text))
     notes = "\n".join([notes or "None found.", "", "Pages cited, with the exact words found there:"] + [f"[{p['id']}] {p['title']} ({p['url']}): " + " / ".join(re.sub(r"\s+", " ", e) for e in p["excerpts"]) for p in sources])
     system = [{"type": "text", "text": RULES}, {"type": "text", "text": "\n".join(facts) + f"\n\n<research_notes>\n{notes}\n</research_notes>\n\n<bill_text>\n{text}\n</bill_text>", "cache_control": {"type": "ephemeral"}}]
 
-    def write(role, ask):
-        r, use[role] = call(client, meter, MODEL, system, [{"role": "user", "content": ask}], output_config={"effort": "high", "format": {"type": "json_schema", "schema": SCHEMA}})
+    def ask_model(role, ask):
+        r, used = call(client, meter, MODEL, system, [{"role": "user", "content": ask}], output_config={"effort": "high", "format": {"type": "json_schema", "schema": SCHEMA}})
         if r.stop_reason != "end_turn":
             raise RuntimeError(f"{role} gave no usable output: {r.stop_reason}")
         part = json.loads(next(b.text for b in reversed(r.content) if b.type == "text"))["neutral" if role == "neutral" else "side"]
         if not part:
             raise RuntimeError(f"{role} came back empty")
+        return part, used
+
+    def write(role, ask):
+        part, use[role] = saved(steps / f"{bill}-{role}.json", lambda: ask_model(role, ask))
         return part
 
     out = {side: write(side, ASK[side]) for side in ("pro", "con")}  # in turn, so later calls read the bill from cache
@@ -254,19 +269,20 @@ def main():
     where, cap, bills = pathlib.Path(sys.argv[1]), float(sys.argv[2]), sys.argv[3:]
     if not bills or not all(re.fullmatch(r"119-[a-z]+-\d+", b) for b in bills):
         sys.exit("give bill ids such as 119-s-1353")
-    client, meter, done, failed = anthropic.Anthropic(max_retries=1), Meter(cap), [], []
+    client, meter, done, failed = anthropic.Anthropic(max_retries=1, timeout=300), Meter(cap), [], []
     with ThreadPoolExecutor(5) as pool:
-        jobs = {b: pool.submit(analyze, client, meter, b) for b in bills}
+        jobs = {b: pool.submit(analyze, client, meter, b, where / "steps") for b in bills}
         for b, j in jobs.items():
             try:
-                done.append(j.result())
+                a = j.result()
+                done.append(a)
+                (where / f"{b}.json").write_text(json.dumps(a, indent=1, ensure_ascii=False) + "\n")
+                for f in (where / "steps").glob(f"{b}-*.json"):
+                    f.unlink()
             except anthropic.AuthenticationError:
                 failed.append(f"{b}: the API key was refused")
             except (anthropic.APIError, RuntimeError, ValueError, urllib.error.URLError) as e:
                 failed.append(f"{b}: {type(e).__name__}: {e}")
-    where.mkdir(parents=True, exist_ok=True)
-    for a in done:
-        (where / f"{a['id']}.json").write_text(json.dumps(a, indent=1, ensure_ascii=False) + "\n")
     if done:
         done_before = [json.loads(p.read_text()) for p in sorted(where.glob("*.json"))]
         (where / "README.md").write_text(f"# AI bill analysis, trial of {len(done_before)}\n\nWritten by AI ({MODEL}, web research by {SCOUT}). Not reviewed by a person. Not shown on the site.\n\n" + "\n".join(map(page, done_before)))
