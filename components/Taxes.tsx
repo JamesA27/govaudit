@@ -15,7 +15,8 @@ export default function Taxes({ periods, wealth }: { periods: Pick<Period, "asOf
   const ytd = period.label !== "Full year";
   return (
     <>
-      <div className="lead">
+      {trail.length > 1 && <Crumbs trail={trail} onGo={(d) => set({ at: idsOf(trail.slice(0, d + 1)) || undefined })} />}
+      <div className={trail.length > 1 ? "lead under" : "lead"}>
         <div>
           <h1>{trail.length === 1 ? "Where the money comes from" : node.name}</h1>
           <p className="hero">{money(node.amount, "long")}</p>
@@ -31,8 +32,7 @@ export default function Taxes({ periods, wealth }: { periods: Pick<Period, "asOf
           </div>
         )}
       </div>
-      {trail.length > 1 && <Crumbs trail={trail} onGo={(d) => set({ at: idsOf(trail.slice(0, d + 1)) || undefined })} />}
-      <Explorer key={node.path} node={node} noun={trail.length === 1 ? "revenue" : node.name} canOpen={(n) => !!n.children} onOpen={(k) => set({ at: idsOf([...trail, k]) })} />
+      <Explorer key={node.path} node={node} noun={trail.length === 1 ? "revenue" : node.name} canOpen={(n) => !!n.children} onOpen={(...k) => set({ at: idsOf([...trail, ...k]) })} />
       <p className="source">Net receipts through {day(period.asOf)}, from the <a href="https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/receipts-of-the-u-s-government">Monthly Treasury Statement</a>.</p>
       <WhoPays wealth={wealth} />
       <Brackets />

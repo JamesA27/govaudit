@@ -21,7 +21,8 @@ export default function Budget({ periods, evidence, evidenceUpdated }: { periods
   const c = change(node.amount, node.prior);
   return (
     <>
-      <div className="lead">
+      {trail.length > 1 && <Crumbs trail={trail} onGo={(d) => set({ at: idsOf(trail.slice(0, d + 1)) || undefined })} />}
+      <div className={trail.length > 1 ? "lead under" : "lead"}>
         <div>
           <h1>{trail.length === 1 ? "Where the money goes" : node.name}</h1>
           <p className="hero">{money(node.amount, "long")}</p>
@@ -39,8 +40,7 @@ export default function Budget({ periods, evidence, evidenceUpdated }: { periods
           )}
         </div>
       </div>
-      {trail.length > 1 && <Crumbs trail={trail} onGo={(d) => set({ at: idsOf(trail.slice(0, d + 1)) || undefined })} />}
-      {node.children && <Explorer key={node.path + by} node={node} noun={trail.length === 1 ? "spending" : node.name} canOpen={canOpen} onOpen={(k) => set({ at: idsOf([...trail, k]) })} />}
+      {node.children && <Explorer key={node.path + by} node={node} noun={trail.length === 1 ? "spending" : node.name} canOpen={canOpen} onOpen={(...k) => set({ at: idsOf([...trail, ...k]) })} />}
       {trail.length > 1 && (!node.children || evidence[node.path]) && <EvidencePanel key={node.path} node={node} file={evidence[node.path]} />}
       <footer className="source">
         <p>

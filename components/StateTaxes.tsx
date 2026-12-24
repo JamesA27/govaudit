@@ -86,7 +86,7 @@ export default function StateTaxes({ state }: { state: StateFile }) {
         </div>
         <div className="controls"><Toggle label="Show" value={all ? "all" : "tax"} options={[["tax", `Taxes, ${state.taxYear}`], ["all", `All revenue, ${state.fiscalYear}`]]} onChange={(v) => set({ view: v === "all" ? v : undefined, at: undefined })} /></div>
       </div>
-      <Explorer key={node.path + all} node={node} noun={top ? (all ? "revenue" : "taxes") : node.name} canOpen={(n) => !!n.children} onOpen={(k) => set({ at: idsOf([...trail, k]) })} />
+      <Explorer key={node.path + all} node={node} noun={top ? (all ? "revenue" : "taxes") : node.name} canOpen={(n) => !!n.children} onOpen={(...k) => set({ at: idsOf([...trail, ...k]) })} />
       <p className="source">From the Census Bureau’s {all ? <a href="https://www.census.gov/programs-surveys/gov-finances.html">survey of state government finances</a> : <a href="https://www.census.gov/programs-surveys/stc.html">survey of state tax collections</a>}.</p>
       <StateWhoPays state={state} />
       {state.code === "ca" && <Brackets law={ca.law as Law} title="What California’s brackets charge" sub="Each rate applies only to the slice of income inside its bracket. This is 2026 state law for wages, before credits. Federal tax comes on top." />}

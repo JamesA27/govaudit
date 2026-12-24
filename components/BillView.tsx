@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { day } from "@/lib/format";
 import { useJson } from "@/lib/useJson";
+import Trail from "./Trail";
 import type { BillPlace } from "@/lib/places";
 import type { Bill, Vote } from "@/lib/types";
 
@@ -81,7 +82,7 @@ export default function BillView({ id, place, onBack }: { id: string; place: Bil
   const [at, setAt] = useState(0);
   const [all, setAll] = useState(false);
   const [heads, setHeads] = useState(8);
-  const back = <nav aria-label="Breadcrumb" className="crumbs"><ol>{place.state && <li><Link href="/states/">States</Link></li>}{place.state && <li><Link href={`/states/${place.state}/budget/`}>California</Link></li>}<li><button onClick={onBack}>Bills</button></li><li><span aria-current="location">{bill?.number ?? "Bill"}</span></li></ol></nav>;
+  const back = <Trail steps={[...(place.state ? [{ label: "States", href: "/states/" }, { label: "California", href: `/states/${place.state}/budget/` }] : []), { label: "Bills", onClick: onBack }, { label: bill?.number ?? "Bill" }]} />;
   if (bill === null) return <>{back}<p>We have no record of this bill. It may not have moved past committee.</p></>;
   if (!bill) return <>{back}<p className="muted">Loading bill…</p></>;
   // California's digests describe existing law first; lead with what the bill itself does.

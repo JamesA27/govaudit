@@ -1,9 +1,9 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
 import BillView from "./BillView";
 import { day } from "@/lib/format";
 import { useJson } from "@/lib/useJson";
+import Trail from "./Trail";
 import { CALIFORNIA, FEDERAL } from "@/lib/places";
 import { useQuery } from "@/lib/usePath";
 import type { BillIndex, BillRow, Tally } from "@/lib/types";
@@ -63,7 +63,7 @@ export default function Bills({ state }: { state?: string }) {
   const go = (next: Record<string, string | undefined>) => { setShown(PAGE); setMinor(false); set(next); };
   return (
     <>
-      {state && <nav aria-label="Breadcrumb" className="crumbs"><ol><li><Link href="/states/">States</Link></li><li><span aria-current="location">California</span></li></ol></nav>}
+      {state && <Trail steps={[{ label: "States", href: "/states/" }, { label: "California" }]} />}
       <div className={state ? "lead under" : "lead"}>
         <div>
           <h1>Bills that moved</h1>

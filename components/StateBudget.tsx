@@ -43,7 +43,7 @@ export default function StateBudget({ state }: { state: StateFile }) {
         </div>
         {toggle}
       </div>
-      {node.children && <Explorer key={node.path + view} node={node} noun={top ? "spending" : node.name} canOpen={(n) => !n.residual && (!!n.children || !!n.org || !!dept)} onOpen={(k) => set({ at: idsOf([...trail, k]) })} />}
+      {node.children && <Explorer key={node.path + view} node={node} noun={top ? "spending" : node.name} canOpen={(n, parent) => !n.residual && (!!n.children || !!n.org || !!dept || !!parent?.org)} onOpen={(...k) => set({ at: idsOf([...trail, ...k]) })} />}
       {dept && <DeptPanel key={dept.org + node.path} dept={dept} program={node === dept ? undefined : node} />}
       <p className="source">
         {view === "own"
