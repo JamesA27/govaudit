@@ -21,7 +21,7 @@ const M: Record<Id, Measure> = {
     say: (s, v) => `spent ${money(s.spending, "long")}, ${v >= 0 ? "up" : "down"} ${pct(Math.abs(v))}`, ends: ["Spending fell", "Spending rose"],
   },
   balance: {
-    title: "Which states took in more than they spent", sub: `The map shows the gap as a share of spending in fiscal ${FY}. States can cover a gap with reserves or borrowing.`, value: (s) => ((s.revenue - s.spending) / s.spending) * 100, show: signed, cap: 15,
+    title: "Which states spent more than they took in", sub: `The map shows the gap as a share of spending in fiscal ${FY}. States can cover a gap with reserves or borrowing.`, value: (s) => ((s.revenue - s.spending) / s.spending) * 100, show: signed, cap: 15,
     say: (s) => `${s.revenue >= s.spending ? "took in" : "spent"} ${money(Math.abs(s.revenue - s.spending), "long")} more than it ${s.revenue >= s.spending ? "spent" : "took in"}`, ends: ["Spent more", "Took in more"],
   },
   person: {
