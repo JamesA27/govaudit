@@ -50,6 +50,9 @@ So does `curated/california-tax.json` (Franchise Tax Board). `curated/state-who-
 - **California's budget total counts all funds**, so departments that pay each other are counted twice.
 - **Maps avoid red and blue**, which read as parties.
 
+- **Bill analysis is in trial.** `ingest/analyze.py` runs only by hand (workflow "Analyze bills") and has a spending cap.
+  Output goes to `analysis/`, which the site does not publish.
+
 ## Not built yet
 
 Bill analysis (pro, con, neutral), own records for states other than California (most to least populous), accounts and proposals.

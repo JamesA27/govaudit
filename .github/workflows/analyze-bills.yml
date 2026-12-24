@@ -1,0 +1,42 @@
+name: Analyze bills
+on:
+  workflow_dispatch: # by hand only: every run spends money on ANTHROPIC_API_KEY
+    inputs:
+      bills:
+        description: Bill ids, separated by spaces
+        default: 119-s-1353 119-hr-8730 119-s-4395 119-hr-7613 119-hjres-210
+      max_dollars:
+        description: Stop before spending more than this
+        default: "2.90"
+      folder:
+        description: Folder under analysis/
+        default: trial
+permissions:
+  contents: write
+concurrency: update-data
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BILLS: ${{ inputs.bills }}
+      MAX: ${{ inputs.max_dollars }}
+      FOLDER: ${{ inputs.folder }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -q anthropic==2.25.0
+      - run: |
+          [[ "$FOLDER" =~ ^[a-z0-9-]+$ ]] || exit 1
+          python3 ingest/analyze.py "analysis/$FOLDER" "$MAX" $BILLS
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Commit
+        run: |
+          git add analysis
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Bill analysis: $FOLDER"
+          git push
