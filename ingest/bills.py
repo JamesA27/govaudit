@@ -220,7 +220,9 @@ def row(b, scheduled):
     lead = b["summary"]["text"] if b["summary"] else []
     lead = next((p for p in lead if len(p) > 60 and not re.match(r"The following analysis|\(This measure", p) and not re.search(r"\bor the [\w' ,&-]+ Act( of \d{4})?$", p)), "")
     if b["outdated"]:
-        lead = "Changed since its official summary was written." + (f" Now includes: {'; '.join(b['sections']['heads'][:4])}" if b["sections"] else "")
+        heads = b["sections"]["heads"] if b["sections"] else []
+        # A short bill's headings say what it became. A long bill's first few ("Definitions") do not.
+        lead = f"Changed since its summary. Now covers: {'; '.join(heads)}" if 0 < len(heads) <= 4 else f"Before later changes: {lead}" if lead else "Changed since its official summary was written."
     return {"id": b["id"], "congress": b["congress"], "number": b["number"], "title": b["title"], "topic": b["topic"], "stage": b["stage"], "date": b["latest"]["date"],
             "lead": lead if len(lead) <= 260 else lead[:260].rsplit(" ", 1)[0].rstrip(".,;:") + "…", "cbo": bool(b["cbo"]), "weight": b["cosponsors"] + 25 * len(b["votes"]),
             "ceremonial": bool(CEREMONIAL.search(b["title"])), "scheduled": scheduled, "names": b["names"],
