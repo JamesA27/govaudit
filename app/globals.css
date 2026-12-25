@@ -221,3 +221,5 @@ input[type="search"], select { font: inherit; color: inherit; background: var(--
 .awards h3 { display: flex; justify-content: space-between; gap: 16px; font-size: 16px; line-height: 1.35; } .awards .amt { white-space: nowrap; } .awards .muted { margin: 4px 0 8px; } .awards dl { margin: 8px 0 10px; } .awards dd { text-align: right; } .awards dt { flex: none; }
 .awards small { display: block; font-size: 13px; color: var(--ink2); } .awards details { font-size: 14px; } .awards summary { padding: 8px 0; font-weight: 500; }
 .who { width: 100%; margin-top: 20px; } .who td:first-child { white-space: normal; min-width: 180px; } .who th:nth-child(n+3), .who td:nth-child(n+3) { text-align: right; } .who th { white-space: normal; vertical-align: bottom; } .who th:last-child, .who td:last-child { padding-right: 0; max-width: 170px; }
+.who small { display: block; color: var(--ink2); }
+@media (max-width: 600px) { .who th:nth-child(2), .who td:nth-child(2) { display: none; } .who td:first-child { min-width: 0; } .who th:last-child { max-width: 100px; } .awards h3 .amt { flex: none; } }

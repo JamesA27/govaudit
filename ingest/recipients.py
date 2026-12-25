@@ -30,8 +30,8 @@ def kind(types):
     for label, keys in (
         ("University or college", {"higher_education"}),
         ("Tribal government", {"indian_native_american_tribal_government"}),
-        ("State government", {"regional_and_state_government"}),
         ("Local government", {"local_government"}),
+        ("State government", {"regional_and_state_government"}),
         ("Federal government", {"national_government"}),
         ("International organization", {"international_organization"}),
         ("Nonprofit", {"nonprofit", "corporate_entity_tax_exempt"}),
@@ -95,7 +95,7 @@ def build(job, fy):
     now = history[-1]
     out = {
         "id": rid, "name": o["name"], "uei": o["uei"], "kind": kind(o["business_types"]), "fiscalYear": fy, "updated": datetime.date.today().isoformat(),
-        "parent": o["parent_name"] if o.get("parent_uei") and o["parent_uei"] != o["uei"] else None,
+        "parent": o["parent_name"] if o.get("parent_uei") and o["parent_uei"] != o["uei"] and o["parent_name"] != o["name"] else None,
         "city": o["location"]["city_name"], "state": o["location"]["state_code"], "country": o["location"]["country_name"],
         "amount": now[1], "contracts": now[2], "years": [h[:2] for h in history],
         "agencies": top("awarding_subagency", 6), "bought": top("psc", 6) if now[2] > 0 else [], "programs": top("cfda", 6),
@@ -162,8 +162,10 @@ def main():
         if f.exists():
             d = json.loads(f.read_text())
             c = d.get("competition")
+            # A state that gets billions in grants and one small contract has no competition record worth ranking.
+            ok = c and c["total"] > 0 and d["contracts"] >= 0.1 * d["amount"] and c["no"] <= c["total"]
             rows.append({"id": rid, "name": d["name"], "kind": d["kind"], "state": d["state"], "amount": d["amount"], "contracts": d["contracts"],
-                         "notCompeted": round(c["no"] / c["total"], 4) if c and c["total"] > 0 and 0 <= c["no"] <= c["total"] else None, "lines": lines.get(rid, [])})
+                         "notCompeted": round(max(0, c["no"]) / c["total"], 4) if ok and c["no"] > -0.01 * c["total"] else None, "lines": lines.get(rid, [])})
     rows.sort(key=lambda r: -r["amount"])
     for f in DIR.glob("*.json"):  # no longer on any budget line, so nothing links to it
         if f.stem not in jobs:
