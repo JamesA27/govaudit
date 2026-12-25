@@ -20,3 +20,8 @@ export const titleCase = (s: string) =>
   s === s.toUpperCase()
     ? s.toLowerCase().replace(/(^|[\s(/&.-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/\b(Llc|Inc|Lp|Nys|Tx|Pa|Usa|Bae|Dba)\b/g, (m) => (m === "Inc" ? m : m.toUpperCase()))
     : s;
+/** 63.4 million, 933,555 */
+export const count = (v: number) =>
+  Math.abs(v) >= 999_500 ? `${(v / 1e6).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} million` : Math.round(v).toLocaleString("en-US");
+export const month = (iso: string) =>
+  new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "short", timeZone: "UTC" });

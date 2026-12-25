@@ -164,15 +164,21 @@ def build(job, fy):
     if accounts:
         flt = {"time_period": [{"start_date": f"{fy - 1}-10-01", "end_date": f"{fy}-09-30"}],
                "tas_codes": {"require": [[a.split("-")[0] if a[:3] not in ("017", "021", "057") else "097", a] for a in accounts]}}
-        r = fetch_json(API + "search/spending_by_category/recipient/", {"filters": flt, "limit": 8, "page": 1})["results"]
+        r = fetch_json(API + "search/spending_by_category/recipient/", {"filters": flt, "limit": 10, "page": 1})["results"]
         out["recipients"] = merge([{"name": x["name"], "amount": round(x["amount"]), "id": x.get("recipient_id")} for x in r if (x["amount"] or 0) > 0])
+        # Scale: everything committed from these accounts, how many awards, and where the work or benefit is.
+        out["total"] = round(sum(x["aggregated_amount"] for x in fetch_json(API + "search/spending_over_time/", {"group": "fiscal_year", "filters": flt})["results"]))
+        n = fetch_json(API + "search/spending_by_award_count/", {"filters": flt})["results"]
+        out["count"] = {"contracts": n["contracts"], "grants": n["grants"], "direct": n["direct_payments"] + n["other"]}
+        r = fetch_json(API + "search/spending_by_category/state_territory/", {"filters": flt, "limit": 8, "page": 1})["results"]
+        out["states"] = [[x["name"], round(x["amount"])] for x in r if (x["amount"] or 0) > 0 and x["name"]]
         awards = []
         for kind, codes in GROUPS.items():
             r = fetch_json(API + "search/spending_by_award/", {
                 "filters": dict(flt, award_type_codes=codes), "limit": 5, "page": 1, "sort": "Award Amount", "order": "desc",
-                "fields": ["Award ID", "Recipient Name", "Award Amount", "Description"]})["results"]
+                "fields": ["Award ID", "Recipient Name", "Award Amount", "Description", "recipient_id"]})["results"]
             awards += [{"kind": kind, "awardId": x["Award ID"], "recipient": x["Recipient Name"], "amount": round(x["Award Amount"] or 0),
-                        "description": (x["Description"] or "").strip()[:240], "key": x["generated_internal_id"]} for x in r if (x["Award Amount"] or 0) > 0]
+                        "description": (x["Description"] or "").strip()[:240], "key": x["generated_internal_id"], "recipientId": x.get("recipient_id")} for x in r if (x["Award Amount"] or 0) > 0]
         awards.sort(key=lambda a: -a["amount"])
         # Some accounts index only their small records as awards (Medicaid: $84M against a $111B recipient).
         # Presenting those as "largest" would mislead, so they are left out.

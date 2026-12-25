@@ -20,6 +20,7 @@ export default function Nav() {
         <nav aria-label="Section" className="tabs">
           <Link href={`${base}/taxes/`} aria-current={cur("taxes")}>Taxes</Link>
           <Link href={`${base}/budget/`} aria-current={cur("budget")}>Budget</Link>
+          {!inStates && <Link href="/federal/recipients/" aria-current={cur("recipients")}>Recipients</Link>}
           {bills ? <Link href={`${base}/bills/`} aria-current={cur("bills")}>Bills</Link> : <span className="soon">Bills <small>soon</small></span>}
         </nav>
       )}

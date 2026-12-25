@@ -1,0 +1,78 @@
+{
+  "_note": "Transcribed by hand from published tables that cannot be read by the daily job. Update yearly, from the source linked in each entry. Counts are people unless 'unit' says otherwise.",
+  "programs": {
+    "social-security": {
+      "lines": ["Social Security"],
+      "count": 71343000, "unit": "people", "asOf": "July 2026", "average": {"amount": 1940.08, "per": "month"},
+      "source": {"name": "Social Security Administration figures in Congressional Research Service report R42035, table 4", "url": "https://www.congress.gov/crs-product/R42035"},
+      "breakdowns": [{"title": "Who they are", "averagePer": "month", "rows": [["Retired workers and their families", 57610000, 2031.74], ["Disabled workers and their families", 7971000, 1498.43], ["Survivors of workers who died", 5763000, 1634.61]]}]
+    },
+    "retirement": {
+      "lines": ["Social Security Administration > Federal Old-Age and Survivors Insurance Trust Fund (Off-Budget)", "Social Security Administration > Federal Old-Age and Survivors Insurance Trust Fund (Off-Budget) > Benefit Payments"],
+      "count": 63372000, "unit": "people", "asOf": "July 2026", "average": {"amount": 1995.63, "per": "month"},
+      "source": {"name": "Social Security Administration figures in Congressional Research Service report R42035, table 4", "url": "https://www.congress.gov/crs-product/R42035"},
+      "breakdowns": [{"title": "Who they are", "averagePer": "month", "rows": [
+        ["Retired workers", 54785000, 2085.98], ["Widows and widowers", 3502000, 1932.74], ["Spouses of retired workers", 2094000, 986.53], ["Children of deceased workers", 1979000, 1179.88],
+        ["Children of retired workers", 731000, 960.35], ["Disabled widows and widowers", 186000, 985.11], ["Widowed mothers and fathers", 94000, 1384.94], ["Parents of deceased workers", 1000, 1758.12]]}]
+    },
+    "disability": {
+      "lines": ["Social Security Administration > Federal Disability Insurance Trust Fund (Off-Budget)", "Social Security Administration > Federal Disability Insurance Trust Fund (Off-Budget) > Benefit Payments"],
+      "count": 7971000, "unit": "people", "asOf": "July 2026", "average": {"amount": 1498.43, "per": "month"},
+      "source": {"name": "Social Security Administration figures in Congressional Research Service report R42035, table 4", "url": "https://www.congress.gov/crs-product/R42035"},
+      "breakdowns": [{"title": "Who they are", "averagePer": "month", "rows": [["Disabled workers", 6990000, 1635.27], ["Children of disabled workers", 894000, 529.47], ["Spouses of disabled workers", 87000, 463.69]]}]
+    },
+    "ssi": {
+      "lines": ["Social Security Administration > Supplemental Security Income Program"],
+      "count": 7400000, "unit": "people", "asOf": "January 2026", "rounded": true, "average": {"amount": 737, "per": "month"},
+      "source": {"name": "Social Security Administration figures in Congressional Research Service report IF10482", "url": "https://www.congress.gov/crs-product/IF10482"},
+      "breakdowns": [{"title": "By age", "averagePer": "month", "rows": [["Under 18", 1000000, 872], ["18 to 64", 3800000, 785], ["65 and over", 2500000, 610]], "note": "Published rounded to the nearest 0.1 million, so the parts do not add up exactly."}]
+    },
+    "va-compensation": {
+      "lines": ["Department of Veterans Affairs > Benefits Programs > Compensation and Pensions"],
+      "count": 6338253, "unit": "veterans", "asOf": "end of fiscal 2025", "average": {"amount": 27461, "per": "year"},
+      "source": {"name": "VA Annual Benefits Report, fiscal 2025", "url": "https://www.benefits.va.gov/REPORTS/abr/docs/2025-compensation.pdf"},
+      "note": "These are veterans paid for a service-connected disability. The budget line also covers payments to survivors, and pensions for 123,261 wartime veterans and 87,853 survivors with low incomes.",
+      "trend": {"label": "Veterans paid disability compensation", "rows": [[2021, 5225386], [2022, 5417010], [2023, 5662247], [2024, 5992967], [2025, 6338253]]},
+      "breakdowns": [
+        {"title": "By disability rating", "rows": [["100%", 1847449], ["90%", 679688], ["80%", 627300], ["70%", 562930], ["60%", 450286], ["50%", 281132], ["40%", 345806], ["30%", 320674], ["20%", 355239], ["10%", 861702], ["0%, paid for special reasons", 6047]]},
+        {"title": "By age", "averagePer": "year", "rows": [["34 and under", 728616, 28530], ["35 to 54", 2088523, 30812], ["55 to 74", 2079047, 25065], ["75 and over", 1441559, 25519]], "note": "Leaves out 508 veterans whose age is not known."}]
+    },
+    "va-education": {
+      "lines": ["Department of Veterans Affairs > Benefits Programs > Readjustment Benefits"],
+      "count": 933555, "unit": "students", "asOf": "fiscal 2025",
+      "source": {"name": "VA Annual Benefits Report, fiscal 2025", "url": "https://www.benefits.va.gov/REPORTS/abr/docs/2025-education.pdf"},
+      "note": "Education benefits only. The budget line also pays for job training and help for disabled veterans.",
+      "trend": {"label": "Students paid education benefits", "rows": [[2021, 841603], [2022, 834460], [2023, 862750], [2024, 901463], [2025, 933555]]},
+      "breakdowns": [{"title": "By program", "rows": [["Post-9/11 GI Bill", 606635], ["Families of disabled or deceased veterans", 265505], ["Reserve and Guard GI Bill", 38987], ["Active-duty Montgomery GI Bill", 20660], ["Other programs", 1768]]}]
+    },
+    "eitc": {
+      "lines": ["Department of the Treasury > Internal Revenue Service > Payment Where Earned Income Credit Exceeds Liability for Tax"],
+      "count": 20876626, "unit": "tax returns", "asOf": "tax year 2023", "average": {"amount": 2677, "per": "return"},
+      "source": {"name": "IRS Statistics of Income, table 2.5", "url": "https://www.irs.gov/pub/irs-soi/23in25ic.xls"},
+      "note": "Returns that got part of the credit paid out in cash, which is what this line pays for. Counting everyone who used the credit, there were 24.4 million returns. One return can cover a couple and their children.",
+      "breakdowns": [{"title": "By children claimed", "rows": [["No children", 4482508], ["One child", 7824362], ["Two children", 5516127], ["Three or more", 3053629]]}]
+    },
+    "ctc": {
+      "lines": ["Department of the Treasury > Internal Revenue Service > Payment Where Child Tax Credit Exceeds Liability for Tax"],
+      "count": 16638574, "unit": "tax returns", "asOf": "tax year 2023", "average": {"amount": 1927, "per": "return"},
+      "source": {"name": "IRS Statistics of Income, table 3.3", "url": "https://www.irs.gov/pub/irs-soi/23in33ar.xls"},
+      "note": "Returns that got part of the credit paid out in cash, which is what this line pays for. Families who only used it to lower their tax are not counted here.",
+      "breakdowns": [{"title": "By income on the return", "averagePer": "return", "rows": [["Under $10,000", 1125636, 869], ["$10,000 to $20,000", 4097705, 1734], ["$20,000 to $30,000", 3747364, 2243], ["$30,000 to $50,000", 5332075, 2072], ["$50,000 to $75,000", 1811415, 1936], ["$75,000 and over", 524379, 1954]]}]
+    },
+    "student-loans": {
+      "lines": ["Department of Education > Office of Federal Student Aid > Federal Direct Student Loans"],
+      "count": 38800000, "unit": "borrowers", "asOf": "end of fiscal 2026", "rounded": true,
+      "source": {"name": "Federal Student Aid portfolio summary", "url": "https://studentaid.gov/sites/default/files/fsawg/datacenter/library/PortfolioSummary.xls"},
+      "note": "Everyone with an unpaid Direct Loan, $1.59 trillion in total. Loans taken out by parents are counted under the student. This budget line is the estimated cost to taxpayers of the loans, not the amount lent.",
+      "trend": {"label": "Direct Loan borrowers", "rows": [[2017, 33000000], [2018, 34200000], [2019, 35100000], [2020, 35900000], [2021, 37000000], [2022, 37800000], [2023, 38100000], [2024, 38200000], [2025, 38600000], [2026, 38800000]]},
+      "breakdowns": []
+    }
+  },
+  "snap": {
+    "asOf": "fiscal 2024", "source": {"name": "USDA, Characteristics of SNAP Households, fiscal 2024", "url": "https://www.fns.usda.gov/research/snap/characteristics-fy24"},
+    "breakdowns": [
+      {"title": "By age", "rows": [["Under 18", 15560000], ["18 to 35", 7744000], ["36 to 59", 8889000], ["60 and over", 7976000]]},
+      {"title": "By citizenship", "rows": [["Born in the US", 35596000], ["Naturalized citizens", 2561000], ["Other noncitizens", 1615000], ["Refugees", 396000]], "note": "Other noncitizens are lawful permanent residents and others who qualify by law."}
+    ]
+  }
+}

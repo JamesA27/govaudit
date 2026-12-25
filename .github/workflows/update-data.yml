@@ -9,7 +9,7 @@ concurrency: update-data
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,6 +17,8 @@ jobs:
       - run: python3 ingest/treasury.py
       - run: python3 ingest/wealth.py
       - run: python3 ingest/evidence.py
+      - run: python3 ingest/recipients.py 12 # minutes; the oldest profiles first, so a full pass takes about a week
+      - run: python3 ingest/benefits.py
       - run: python3 ingest/bills.py
         env:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }} # optional: without it, status runs a day or two behind

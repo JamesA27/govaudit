@@ -213,3 +213,11 @@ input[type="search"], select { font: inherit; color: inherit; background: var(--
 .balance.small { border-left: 4px solid var(--gap); padding: 2px 0 2px 12px; margin-bottom: 28px; font-size: 15px; } .balance.small span { color: var(--ink2); }
 @media (max-width: 860px) { .balance:not(.small) { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .balance:not(.small) { padding: 16px; } .balance li { grid-template-columns: max-content minmax(0, 1fr) 54px; } .balance li > span { width: 78px; white-space: nowrap; } .brackets td:nth-child(2) { white-space: normal; } }
+
+/* Beneficiaries and recipient profiles */
+.reach { margin-top: 36px; } .facts { display: flex; flex-wrap: wrap; gap: 20px 56px; } .facts > div { max-width: 260px; } .facts h2 { font-size: 15px; font-weight: 600; letter-spacing: 0; margin: 0; } .facts .muted { margin-top: 2px; }
+.reach .net { color: var(--ink); } .reach .evidence h2 small { font-size: 14px; font-weight: 400; color: var(--ink2); }
+.awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 48px; } .awards > li { border-top: 1px solid var(--line); padding-top: 14px; font-size: 15px; }
+.awards h3 { display: flex; justify-content: space-between; gap: 16px; font-size: 16px; line-height: 1.35; } .awards .amt { white-space: nowrap; } .awards .muted { margin: 4px 0 8px; } .awards dl { margin: 8px 0 10px; } .awards dd { text-align: right; } .awards dt { flex: none; }
+.awards small { display: block; font-size: 13px; color: var(--ink2); } .awards details { font-size: 14px; } .awards summary { padding: 8px 0; font-weight: 500; }
+.who { width: 100%; margin-top: 20px; } .who td:first-child { white-space: normal; min-width: 180px; } .who th:nth-child(n+3), .who td:nth-child(n+3) { text-align: right; } .who th { white-space: normal; vertical-align: bottom; } .who th:last-child, .who td:last-child { padding-right: 0; max-width: 170px; }

@@ -6,9 +6,29 @@ export type Period = { asOf: string; fiscalYear: number; label: string; purpose:
 export type Evidence = {
   path: string; fiscalYear: number; accounts: string[];
   recipients?: { name: string; amount: number; id: string | null }[];
-  awards?: { kind: string; awardId: string; recipient: string; amount: number; description: string; key: string }[];
+  total?: number; count?: { contracts: number; grants: number; direct: number }; states?: [string, number][];
+  awards?: { kind: string; awardId: string; recipient: string; amount: number; description: string; key: string; recipientId?: string | null }[];
   documents: { title: string; url: string; date: string; type: string }[];
 };
+export type Source = { name: string; url: string };
+export type Benefit = {
+  count: number; unit: string; asOf: string; rounded?: boolean; perHead?: boolean; note?: string; source: Source;
+  average?: { amount: number; per: string }; trend?: { label: string; rows: [year: number, count: number][] };
+  breakdowns: { title: string; asOf?: string; averagePer?: string; note?: string; source?: Source; rows: [label: string, count: number, average?: number][] }[];
+};
+export type Benefits = { updated: string; index: Record<string, string>; programs: Record<string, Benefit> };
+export type Award = {
+  key: string; id: string; kind: "contract" | "grant"; description: string; amount: number; ceiling: number | null; start: string | null; end: string | null;
+  agency: string | null; product: string | null; competed: boolean | null; why: string | null; offers: number | null; pricing: string | null; program: string | null;
+  goal: string | null; passedOn: [count: number, amount: number] | null; changes?: number; ended?: [date: string, what: string, amount: number][];
+};
+export type Recipient = {
+  id: string; name: string; uei: string | null; kind: string | null; fiscalYear: number; updated: string; parent: string | null; city: string | null; state: string | null; country: string | null;
+  amount: number; contracts: number; years: [number, number][]; agencies: [string, number][]; bought: [string, number][]; programs: [string, number][];
+  competition?: { total: number; yes: number; no: number }; pricing?: { fixed: number; cost: number; hours: number }; awards: Award[];
+};
+export type RecipientRow = { id: string; name: string; kind: string | null; state: string | null; amount: number; contracts: number; notCompeted: number | null; lines: [path: string, amount: number][] };
+export type RecipientIndex = { updated: string; fiscalYear: number; rows: RecipientRow[] };
 
 export type Tally = { chamber: string; yes: number; no: number; byParty: Record<string, [number, number]> };
 export type Vote = Tally & { id: string; question: string; result: string; date: string; url: string; cast?: Record<"Y" | "N" | "-", number[]> };

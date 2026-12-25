@@ -59,6 +59,35 @@ for path, s in ev["index"].items():
     need((OUT / "evidence" / f"{s}.json").exists(), f"missing evidence file for {path}")
 need(len(set(ev["index"].values())) == len(ev["index"]), "two lines share one evidence file")
 print(f"evidence reachable from the purpose view: {sum(p in paths for p in ev['index'])} of {len(ev['index'])}")
+be = json.loads((OUT / "benefits.json").read_text())
+collect(json.loads((OUT / "treasury.json").read_text())["periods"][0]["agency"])
+for line, key in be["index"].items():
+    need(line in paths, f"{key}: no budget line named {line}")
+for key, p in be["programs"].items():
+    need(p["count"] > 10 ** 5, f"{key}: count is implausibly small")
+    for x in p["breakdowns"]:
+        # A breakdown with its own source or date counts something slightly different, so only the rest must add up.
+        n = sum(r[1] for r in x["rows"])
+        need(x.get("source") or abs(n / p["count"] - 1) < (0.02 if p.get("rounded") else 0.001), f"{key}: {x['title']} adds up to {n:,}, not {p['count']:,}")
+        if not x.get("source") and p.get("average") and all(len(r) > 2 for r in x["rows"]):
+            avg = sum(r[1] * r[2] for r in x["rows"]) / n
+            need(abs(avg / p["average"]["amount"] - 1) < 0.02, f"{key}: {x['title']} averages {avg:,.0f}, not {p['average']['amount']:,}")
+    if p.get("trend"):
+        t = [r[1] for r in p["trend"]["rows"]]
+        need(all(0.3 < b_ / a < 3 for a, b_ in zip(t, t[1:])) and 0.8 < t[-1] / p["count"] < 1.25, f"{key}: trend does not lead to the count")
+rc = json.loads((OUT / "recipients.json").read_text())
+need(len(rc["rows"]) > 300, "too few recipient profiles")
+for r in rc["rows"]:
+    d = json.loads((OUT / "recipients" / f"{r['id']}.json").read_text())
+    c, now = d.get("competition"), d["years"][-1]
+    need(now[0] == d["fiscalYear"] and now[1] == d["amount"], f"{d['name']}: this year does not match the total")
+    need(len({a["key"] for a in d["awards"]}) == len(d["awards"]), f"{d['name']}: duplicate awards")
+    if c:
+        # A filter that USAspending ignored would answer for the whole government, far above the recipient's own total.
+        need(abs(c["total"] - d["contracts"]) <= max(1e5, 0.01 * abs(d["contracts"])), f"{d['name']}: contract totals differ, {c['total']:,} and {d['contracts']:,}")
+        for part in (c["yes"] + c["no"], sum(d["pricing"].values())):
+            need(part <= c["total"] + max(1e5, 0.01 * abs(c["total"])), f"{d['name']}: parts exceed the contract total")
+print(f"{len(be['programs'])} benefits, {len(rc['rows'])} recipients checked")
 b = json.loads((OUT / "bills.json").read_text())
 need(len({r["id"] for r in b["bills"]}) == len(b["bills"]), "duplicate bills")
 need(len(b["bills"]) > 100 or b["filed"] < 5000, "suspiciously few bills")

@@ -1,16 +1,17 @@
 "use client";
 import Explorer, { Crumbs, Toggle } from "./Explorer";
 import EvidencePanel from "./Evidence";
+import BenefitPanel from "./BenefitPanel";
 import Balance from "./Balance";
 import { about } from "@/lib/about";
 import { change, day, money, pct } from "@/lib/format";
 import { idsOf, trailOf, useQuery } from "@/lib/usePath";
-import type { Node, Period } from "@/lib/types";
+import type { Benefits, Node, Period } from "@/lib/types";
 
 type P = Omit<Period, "revenue"> & { revenue: { amount: number; prior: number } };
 const months = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 
-export default function Budget({ periods, evidence, evidenceUpdated }: { periods: P[]; evidence: Record<string, string>; evidenceUpdated: string }) {
+export default function Budget({ periods, evidence, evidenceUpdated, benefits }: { periods: P[]; benefits: Benefits; evidence: Record<string, string>; evidenceUpdated: string }) {
   const [q, set] = useQuery();
   const period = (q.fy && periods.find((p) => String(p.fiscalYear) === q.fy)) || periods[0];
   const by = q.by === "agency" ? "agency" : "purpose";
@@ -19,6 +20,7 @@ export default function Budget({ periods, evidence, evidenceUpdated }: { periods
   const ytd = period.label !== "Full year";
   const canOpen = (n: Node) => !n.residual;
   const fy = period === periods[0] ? "" : `?fy=${period.fiscalYear}`;
+  const benefit = benefits.programs[benefits.index[node.path]];
   const c = change(node.amount, node.prior);
   return (
     <>
@@ -46,7 +48,8 @@ export default function Budget({ periods, evidence, evidenceUpdated }: { periods
         {!ytd && "The Treasury borrows to cover a deficit, which adds to the national debt."}
       </Balance>
       {node.children && <Explorer key={by} trail={trail} noun={trail.length === 1 ? "spending" : node.name} canOpen={canOpen} onOpen={(k) => set({ at: idsOf([...trail, k]) })} onUp={(d) => set({ at: idsOf(trail.slice(0, d + 1)) || undefined })} />}
-      {trail.length > 1 && (!node.children || evidence[node.path]) && <EvidencePanel key={node.path} node={node} file={evidence[node.path]} />}
+      {trail.length > 1 && benefit && <BenefitPanel b={benefit} spent={benefit.perHead && !ytd && !node.children ? node.amount : undefined} />}
+      {trail.length > 1 && (!node.children || evidence[node.path]) && <EvidencePanel key={node.path} node={node} file={evidence[node.path]} people={!!benefit} />}
       <footer className="source">
         <p>
           Net outlays through {day(period.asOf)}, from the <a href="https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays-of-the-u-s-government">Monthly Treasury Statement</a>.
