@@ -68,7 +68,7 @@ def award(key):
     if out["kind"] == "contract":
         tx, page = [], 1
         while True:
-            r = call("transactions/", {"award_id": key, "limit": 250, "page": page, "sort": "action_date", "order": "asc"})
+            r = call("transactions/", {"award_id": key, "limit": 100, "page": page, "sort": "action_date", "order": "asc"})
             tx += r["results"]
             if not r["page_metadata"]["hasNext"]:
                 break

@@ -87,7 +87,24 @@ for r in rc["rows"]:
         need(abs(c["total"] - d["contracts"]) <= max(1e5, 0.01 * abs(d["contracts"])), f"{d['name']}: contract totals differ, {c['total']:,} and {d['contracts']:,}")
         for part in (c["yes"] + c["no"], sum(d["pricing"].values())):
             need(part <= c["total"] + max(1e5, 0.01 * abs(c["total"])), f"{d['name']}: parts exceed the contract total")
-print(f"{len(be['programs'])} benefits, {len(rc['rows'])} recipients checked")
+profile = {r["id"]: r for r in rc["rows"]}
+records = [p[1] for c in json.loads((ROOT / "curated/companies.json").read_text())["companies"].values() for p in c["parents"]]
+need(len(records) == len(set(records)), "a parent record belongs to two companies")
+need(len(rc.get("companies", [])) > 30, "too few company pages")
+for c in rc["companies"]:
+    d = json.loads((OUT / "companies" / f"{c['id']}.json").read_text())
+    n, total = sum(r[2] for r in d["registrations"]), d["competition"]["total"]
+    need(d["amount"] == c["amount"] and abs(n - d["amount"]) <= max(1e6, 0.005 * abs(d["amount"])), f"{d['name']}: registrations add up to {n:,}, not {d['amount']:,}")
+    need(abs(total - d["contracts"]) <= max(1e6, 0.01 * abs(d["contracts"])), f"{d['name']}: contract totals differ, {total:,} and {d['contracts']:,}")
+    for part in (d["competition"]["yes"] + d["competition"]["no"], sum(d["pricing"].values())):
+        need(part <= total + max(1e6, 0.01 * abs(total)), f"{d['name']}: parts exceed the contract total")
+    for rid, name, v in d["registrations"]:
+        r = profile.get(rid)
+        # The same registration counted from both sides. A gap means part of it sits under a parent record we do not list.
+        if r and r.get("company") == c["id"] and abs(v - r["amount"]) > max(5e6, 0.02 * abs(r["amount"])):
+            print(f"  note: {name} is {v:,} inside {d['name']} but {r['amount']:,} on its own")
+        need(not r or r.get("company") != c["id"] or v <= r["amount"] + max(5e7, 0.05 * abs(r["amount"])), f"{d['name']}: more money for {name} than the registration has")
+print(f"{len(be['programs'])} benefits, {len(rc['rows'])} recipients, {len(rc['companies'])} companies checked")
 b = json.loads((OUT / "bills.json").read_text())
 need(len({r["id"] for r in b["bills"]}) == len(b["bills"]), "duplicate bills")
 need(len(b["bills"]) > 100 or b["filed"] < 5000, "suspiciously few bills")

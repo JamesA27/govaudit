@@ -20,6 +20,7 @@ npm run build        # static site in out/
 | `treasury.py` | Monthly Treasury Statement, tables 4, 5 and 9 | monthly |
 | `evidence.py` | USAspending recipients and awards; Federal Register documents | daily |
 | `recipients.py` | USAspending: one profile per recipient named on a budget line | weekly, a part each day |
+| `companies.py` | USAspending: one page per parent company, from `curated/companies.json` | weekly |
 | `benefits.py` | CMS, Medicaid.gov and USDA enrollment tables, plus `curated/benefits.json` | monthly |
 | `wealth.py` | Federal Reserve Distributional Financial Accounts | quarterly |
 | `bills.py` | GovInfo bulk bill status, House Clerk and Senate roll calls, House floor schedule | daily |
@@ -30,7 +31,7 @@ npm run build        # static site in out/
 | `check.py` | Fails if totals do not reconcile | every run |
 
 `curated/tax-distribution.json` is transcribed by hand from published tables and needs a yearly update.
-So do `curated/benefits.json` (Social Security through CRS, VA, IRS, student aid, SNAP characteristics) and `curated/california-tax.json` (Franchise Tax Board). `curated/state-who-pays.json` is ITEP's *Who Pays?*, 7th edition.
+So do `curated/benefits.json` (Social Security, unemployment and housing through CRS, VA, IRS, student aid, SNAP characteristics) and `curated/california-tax.json` (Franchise Tax Board). `curated/state-who-pays.json` is ITEP's *Who Pays?*, 7th edition.
 `.github/workflows/update-data.yml` runs everything daily once it is on the default branch; `deploy.yml` publishes to GitHub Pages.
 
 ## Decisions worth knowing
@@ -40,6 +41,9 @@ So do `curated/benefits.json` (Social Security through CRS, VA, IRS, student aid
 - **No grade for the quality of a contractor's work.** Agencies' ratings (CPARS) are withheld from the public. Profiles show
   what is public instead: competition, pricing, contract changes, terminations, and links to audits.
 - **A profile covers one registration (UEI).** Big companies hold several, so a profile can be smaller than the company.
+- **Parent companies are matched by hand** in `curated/companies.json`. The published ownership links are stale (Leidos still points to
+  Lockheed Martin), and one company can have a dozen parent records. Every payment sits under exactly one record, so they add up.
+  Review the file after a merger or sale; `check.py` prints a note when a registration's money sits under a record it does not list.
 - **USAspending ignores filters it does not support** and answers for the whole government. `recipients.py` rejects such answers,
   and `check.py` compares every contract total with the recipient's own.
 - **Spending per person is our estimate:** a line's full-year outlays divided by the published count.

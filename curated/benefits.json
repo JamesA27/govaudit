@@ -66,6 +66,39 @@
       "note": "Everyone with an unpaid Direct Loan, $1.59 trillion in total. Loans taken out by parents are counted under the student. This budget line is the estimated cost to taxpayers of the loans, not the amount lent.",
       "trend": {"label": "Direct Loan borrowers", "rows": [[2017, 33000000], [2018, 34200000], [2019, 35100000], [2020, 35900000], [2021, 37000000], [2022, 37800000], [2023, 38100000], [2024, 38200000], [2025, 38600000], [2026, 38800000]]},
       "breakdowns": []
+    },
+    "pell": {
+      "lines": ["Department of Education > Office of Federal Student Aid > Student Financial Assistance"],
+      "count": 7464444, "unit": "students", "asOf": "school year 2025–26, preliminary",
+      "source": {"name": "Federal Student Aid, aid recipients summary", "url": "https://studentaid.gov/sites/default/files/fsawg/datacenter/library/AidRecipientsSummary.xls"},
+      "note": "Students who got a Pell Grant, which does not have to be repaid. The budget line also covers work-study and smaller grants, so dividing it by this count would overstate the average grant. The trend shows the year each school year ends in.",
+      "trend": {"label": "Students getting a Pell Grant", "rows": [[2017, 7192825], [2018, 7111615], [2019, 6863691], [2020, 6746483], [2021, 6219680], [2022, 6077440], [2023, 6031413], [2024, 6380630], [2025, 7280592], [2026, 7464444]]},
+      "breakdowns": []
+    },
+    "unemployment": {
+      "lines": ["Department of Labor > Employment and Training Administration > Unemployment Trust Fund > Federal-State Unemployment Insurance", "Department of Labor > Employment and Training Administration > Unemployment Trust Fund > Federal-State Unemployment Insurance > State Unemployment Benefits"],
+      "count": 5400000, "unit": "people who started benefits", "asOf": "fiscal 2025", "rounded": true, "average": {"amount": 464, "per": "week"},
+      "source": {"name": "Department of Labor figures in Congressional Research Service report IF10336", "url": "https://www.congress.gov/crs-product/IF10336"},
+      "note": "About 1.9 million people claimed in an average week, and a claim lasted 15.4 weeks on average. States set the rules and pay for almost all of these benefits through their own taxes on employers. The money passes through a federal trust fund, so it counts as federal spending.",
+      "breakdowns": []
+    },
+    "housing-vouchers": {
+      "lines": ["Department of Housing and Urban Development > Public and Indian Housing Programs > Tenant Based Rental Assistance"],
+      "count": 2330000, "unit": "households", "asOf": "2025", "rounded": true,
+      "source": {"name": "Housing Department figures in Congressional Research Service report R49536, tables 16 and 18", "url": "https://www.congress.gov/crs-product/R49536"},
+      "note": "Vouchers in use, one per household. Households using them had an average income of $19,276 a year. They pay about 30% of it toward rent and the voucher covers the rest, up to a limit.",
+      "trend": {"label": "Vouchers in use", "rows": [[2016, 2230000], [2017, 2220000], [2018, 2220000], [2019, 2250000], [2020, 2310000], [2021, 2270000], [2022, 2260000], [2023, 2310000], [2024, 2420000], [2025, 2330000]]},
+      "breakdowns": [
+        {"title": "By head of household", "rows": [["62 or older", 815500], ["Under 62 with a disability", 792200], ["Neither", 722300]], "note": "Our estimate: published shares applied to the vouchers in use. Counts a household if the head or a spouse fits."},
+        {"title": "With and without children", "rows": [["No children", 1491200], ["Children", 838800]], "note": "Our estimate, worked out the same way."}]
+    },
+    "public-housing": {
+      "lines": ["Department of Housing and Urban Development > Public and Indian Housing Programs > Public Housing Operating Fund"],
+      "count": 770000, "unit": "homes", "asOf": "2025", "rounded": true,
+      "source": {"name": "Housing Department figures in Congressional Research Service report R49536, tables 16 and 18", "url": "https://www.congress.gov/crs-product/R49536"},
+      "note": "Public housing units under contract. Some are empty. Residents had an average household income of $19,743 a year. This line pays to run the buildings; repairs are paid from a separate fund.",
+      "trend": {"label": "Public housing units", "rows": [[2016, 1070000], [2017, 1040000], [2018, 1020000], [2019, 990000], [2020, 960000], [2021, 930000], [2022, 910000], [2023, 890000], [2024, 870000], [2025, 770000]]},
+      "breakdowns": []
     }
   },
   "snap": {

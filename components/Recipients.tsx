@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import CompanyView from "./CompanyView";
 import RecipientView from "./RecipientView";
 import { day, money, pct, titleCase } from "@/lib/format";
 import { useJson } from "@/lib/useJson";
@@ -13,21 +14,32 @@ export default function Recipients({ links }: { links: Record<string, [name: str
   const [q, set] = useQuery();
   const index = useJson<RecipientIndex>("recipients.json");
   const [shown, setShown] = useState(PAGE);
-  if (q.id) return <RecipientView id={q.id} row={index?.rows.find((r) => r.id === q.id)} links={links} onBack={() => set({ id: undefined })} />;
+  const open = (to: { id?: string; company?: string }) => { set({ id: undefined, company: undefined, ...to }); scrollTo(0, 0); };
+  if (q.company) return <CompanyView key={q.company} id={q.company} known={new Set(index?.rows.map((r) => r.id))} onBack={() => open({})} onOpen={(id) => open({ id })} />;
+  if (q.id) {
+    const row = index?.rows.find((r) => r.id === q.id);
+    return <RecipientView key={q.id} id={q.id} row={row} company={index?.companies.find((c) => c.id === row?.company)} links={links} onBack={() => open({})} onCompany={(company) => open({ company })} />;
+  }
   if (index === null) return <p>The list of recipients did not load. Reload the page to try again.</p>;
   if (!index) return <p className="muted">Loading recipients…</p>;
   const text = (q.q ?? "").trim().toLowerCase();
-  const names = new Map<string, number>(); // big companies appear once per registration
-  index.rows.forEach((r) => names.set(r.name, (names.get(r.name) ?? 0) + 1));
-  const kinds = [...new Set(index.rows.map((r) => r.kind).filter((k): k is string => !!k))].sort();
-  const list = index.rows.filter((r) => (!q.kind || r.kind === q.kind) && (!text || titleCase(r.name).toLowerCase().includes(text)));
+  // A company stands in for its registrations, so none is counted twice. A search or filter also looks inside.
+  const names = new Map(index.companies.map((c) => [c.id, c.name]));
+  const parts = new Map<string, RecipientRow[]>();
+  index.rows.forEach((r) => r.company && parts.set(r.company, [...(parts.get(r.company) ?? []), r]));
+  const all: Item[] = [
+    ...index.companies.map((c) => ({ ...c, company: true, kind: parts.get(c.id)?.[0]?.kind ?? null, note: c.registrations > 1 ? `${c.registrations} registrations combined` : null })),
+    ...index.rows.filter((r) => !r.company || text).map((r) => ({ ...r, name: titleCase(r.name), company: false, note: r.company ? `Part of ${names.get(r.company)}${r.state ? `, ${r.state}` : ""}` : null })),
+  ];
+  const kinds = [...new Set(all.map((r) => r.kind).filter((k): k is string => !!k))].sort();
+  const list = all.filter((r) => (!q.kind || r.kind === q.kind) && (!text || r.name.toLowerCase().includes(text))).sort((a, b) => b.amount - a.amount);
   if (q.sort === "open") list.sort((a, b) => uncompeted(b) - uncompeted(a));
   return (
     <>
       <div className="lead"><div>
         <h1>Who gets the money</h1>
-        <p className="hero">{index.rows.length.toLocaleString("en-US")} recipients</p>
-        <p className="sub">The largest companies, states, universities and nonprofits on the budget lines we can trace. Amounts are new commitments in fiscal {index.fiscalYear}, not payments. People who receive benefits are counted on each <Link href="/federal/budget/">budget line</Link>, never named.</p>
+        <p className="hero">{(index.companies.length + index.rows.filter((r) => !r.company).length).toLocaleString("en-US")} recipients</p>
+        <p className="sub">The largest companies, states, universities and nonprofits on the budget lines we can trace. Amounts are new commitments in fiscal {index.fiscalYear}, not payments. The biggest contractors are shown as whole companies, with all their registrations added up. People who receive benefits are counted on each <Link href="/federal/budget/">budget line</Link>, never named.</p>
       </div></div>
       <div className="filters">
         <input type="search" placeholder="Search by name" aria-label="Search recipients" value={q.q ?? ""} onChange={(e) => { setShown(PAGE); set({ q: e.target.value || undefined }, true); }} />
@@ -43,7 +55,7 @@ export default function Recipients({ links }: { links: Record<string, [name: str
           <thead><tr><th>Name</th><th>Type</th><th>Committed</th><th>Contracts not open to competitors</th></tr></thead>
           <tbody>{list.slice(0, shown).map((r) => (
             <tr key={r.id}>
-              <td><button className="linkish" onClick={() => { set({ id: r.id }); scrollTo(0, 0); }}>{titleCase(r.name)}</button>{(names.get(r.name) ?? 0) > 1 && <small>{r.state ? `${r.state}. ` : ""}One of {names.get(r.name)} registrations listed</small>}</td>
+              <td><button className="linkish" onClick={() => open(r.company ? { company: r.id } : { id: r.id })}>{r.name}</button>{r.note && <small>{r.note}</small>}</td>
               <td>{r.kind ?? "–"}</td><td>{money(r.amount)}</td><td>{r.notCompeted === null ? "–" : pct(r.notCompeted * 100, 0)}</td>
             </tr>))}</tbody>
         </table>
@@ -54,4 +66,5 @@ export default function Recipients({ links }: { links: Record<string, [name: str
     </>
   );
 }
-const uncompeted = (r: RecipientRow) => (r.notCompeted ?? 0) * Math.max(0, r.contracts);
+type Item = Omit<RecipientRow, "state" | "lines" | "company"> & { company: boolean; note: string | null };
+const uncompeted = (r: Item) => (r.notCompeted ?? 0) * Math.max(0, r.contracts);

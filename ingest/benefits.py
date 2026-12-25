@@ -1,6 +1,6 @@
 """How many people each benefit reaches, and who they are. Counts only: benefits are never published by name.
 
-Medicare, Medicaid, food assistance and school lunch come from live tables. The rest is transcribed in
+Medicare, Medicaid, marketplace insurance, food assistance and school lunch come from live tables. The rest is transcribed in
 curated/benefits.json, because Social Security refuses automated requests and the VA and IRS publish PDFs and old workbooks.
 """
 import datetime, json, urllib.parse
@@ -42,6 +42,34 @@ def medicare():
         "medicare-d": part("PRSCRPTN_DRUG_TOT_BENES", [SMI + " > Medicare Prescription Drugs", SMI + " > Medicare Prescription Drugs > Benefit Payments"], "By type of plan",
                            [["Drug coverage inside a private health plan", v("PRSCRPTN_DRUG_MAPD_BENES")], ["Separate drug plan", v("PRSCRPTN_DRUG_PDP_BENES")]]),
     }
+
+
+def marketplace():
+    sets = fetch_json("https://data.cms.gov/data.json", timeout=120)["dataset"]
+
+    def rows(title):
+        entry = next(d for d in sets if d["title"].startswith(title))
+        api = next(x["accessURL"] for x in entry["distribution"] if x.get("format") == "API")
+        page = entry["landingPage"]
+        return page["accessURL"] if isinstance(page, dict) else page, fetch_json(api + "?" + urllib.parse.urlencode({"filter[State]": "Total", "filter[Platform]": "All", "size": 1000}))
+    url, yearly = rows("Health Insurance Exchanges Annual Effectuated Enrollment")
+    _, monthly = rows("Health Insurance Exchanges Monthly Effectuated Enrollment")
+    years = {int(r["Year"]): r for r in yearly}
+    last = max(years)
+    y, helped, everyone = years[last], num(years[last]["APTC_Enr"]), num(years[last]["Effectuated_Enr"])
+    months = {(int(r["Year"]), MONTHS.index(r["Month"])): num(r["Effectuated_Enr"]) for r in monthly if r["Month"] in MONTHS}
+    now = max(months)
+    was = months.get((now[0] - 1, now[1]))
+    change = f", {'down' if months[now] < was else 'up'} {abs(months[now] / was - 1) * 100:.0f}% from a year earlier" if was else ""
+    newer = f" In {MONTHS[now[1]]} {now[0]}, the latest month published, {months[now] / 1e6:.1f} million people were covered, with or without a subsidy{change}." if now[0] > last else ""
+    return {"marketplace": {
+        "lines": ["Department of the Treasury > Internal Revenue Service > Refundable Premium Tax Credits and Cost Sharing Reductions, HHS", "Health > Marketplace insurance subsidies"],
+        "count": helped, "unit": "people", "asOf": f"{last} monthly average", "average": {"amount": round(float(y["Avg_APTC"]), 2), "per": "month"},
+        "source": {"name": "Health Insurance Exchanges Effectuated Enrollment, Centers for Medicare and Medicaid Services", "url": url},
+        "note": f"People whose Affordable Care Act insurance was paid for partly by the government. The average is paid to the insurer. Before the subsidy, coverage for everyone enrolled averaged ${float(y['Avg_Prm']):,.0f} a month.{newer}",
+        "trend": {"label": "People getting a subsidy, monthly average", "rows": [[k, num(years[k]["APTC_Enr"])] for k in sorted(years)[-10:]]},
+        "breakdowns": [{"title": "Everyone with marketplace insurance", "asOf": str(last), "source": {"name": "Same enrollment data", "url": url},
+                        "rows": [["Gets a subsidy", helped], ["Pays the full price", everyone - helped]]}]}}
 
 
 def medicaid():
@@ -121,7 +149,7 @@ def food():
 def main():
     old = json.loads((OUT / "benefits.json").read_text())["programs"] if (OUT / "benefits.json").exists() else {}
     programs = dict(old, **json.loads((ROOT / "curated/benefits.json").read_text())["programs"])
-    for source in (medicare, medicaid, food):
+    for source in (medicare, medicaid, marketplace, food):
         try:
             programs.update(source())
         except Exception as e:  # a source that is down keeps its last good numbers

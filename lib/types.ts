@@ -27,8 +27,12 @@ export type Recipient = {
   amount: number; contracts: number; years: [number, number][]; agencies: [string, number][]; bought: [string, number][]; programs: [string, number][];
   competition?: { total: number; yes: number; no: number }; pricing?: { fixed: number; cost: number; hours: number }; awards: Award[];
 };
-export type RecipientRow = { id: string; name: string; kind: string | null; state: string | null; amount: number; contracts: number; notCompeted: number | null; lines: [path: string, amount: number][] };
-export type RecipientIndex = { updated: string; fiscalYear: number; rows: RecipientRow[] };
+export type RecipientRow = { id: string; name: string; kind: string | null; state: string | null; amount: number; contracts: number; notCompeted: number | null; lines: [path: string, amount: number][]; company?: string };
+export type CompanyRow = { id: string; name: string; amount: number; contracts: number; registrations: number; notCompeted: number | null };
+export type RecipientIndex = { updated: string; fiscalYear: number; rows: RecipientRow[]; companies: CompanyRow[] };
+export type Company = Pick<Recipient, "id" | "name" | "fiscalYear" | "updated" | "amount" | "contracts" | "agencies" | "bought" | "programs" | "awards"> & {
+  note: string | null; registrations: [id: string, name: string, amount: number][]; competition: NonNullable<Recipient["competition"]>; pricing: NonNullable<Recipient["pricing"]>;
+};
 
 export type Tally = { chamber: string; yes: number; no: number; byParty: Record<string, [number, number]> };
 export type Vote = Tally & { id: string; question: string; result: string; date: string; url: string; cast?: Record<"Y" | "N" | "-", number[]> };

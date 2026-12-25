@@ -2,7 +2,7 @@ import Bars from "./Bars";
 import { count, dollars, pct } from "@/lib/format";
 import type { Benefit } from "@/lib/types";
 
-const PER: Record<string, string> = { month: "a month", year: "a year", return: "a return" };
+const PER: Record<string, string> = { week: "a week", month: "a month", year: "a year", return: "a return" };
 
 /** How many people a benefit reaches and who they are. `spent` is the line's full-year total, given only when dividing by the count makes sense. */
 export default function BenefitPanel({ b, spent }: { b: Benefit; spent?: number }) {
